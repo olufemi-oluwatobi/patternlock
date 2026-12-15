@@ -1,0 +1,689 @@
+date,div,home,away,score,market,p,won
+2026-10-17,D1,Schalke 04,Mainz,0-1,Home win,0.2919386463501927,0
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Home win,0.5471027531046673,0
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Home win,0.278829052756112,1
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Home win,0.17973703306150615,0
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Home win,0.7202016944074353,1
+2026-10-17,E0,Everton,Chelsea,0-2,Home win,0.4173727074155549,0
+2026-10-17,E0,Man City,Ipswich,3-2,Home win,0.834212413415893,1
+2026-10-17,E0,Fulham,Hull,1-0,Home win,0.6864500445109689,1
+2026-10-17,E0,Brentford,Liverpool,1-2,Home win,0.4076238033953704,0
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Home win,0.4040116967000601,0
+2026-10-17,E1,Watford,Charlton,2-0,Home win,0.4129766207575594,1
+2026-10-17,E1,Millwall,Lincoln,2-2,Home win,0.4679332019194778,0
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Home win,0.5476970306400296,0
+2026-10-17,E1,Wrexham,Preston,4-1,Home win,0.5681241674594225,1
+2026-10-17,E1,West Brom,Blackburn,3-2,Home win,0.45465394215620025,1
+2026-10-17,E1,Swansea,West Ham,0-1,Home win,0.2603228390545786,0
+2026-10-17,E1,Southampton,Bolton,0-0,Home win,0.6409204385333427,0
+2026-10-17,E1,Norwich,Portsmouth,0-1,Home win,0.4744115619901299,0
+2026-10-17,E1,Derby,Stoke,0-1,Home win,0.4531284802941397,0
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Home win,0.4204589782537705,0
+2026-10-17,E1,Birmingham,QPR,3-0,Home win,0.45538991277594043,1
+2026-10-17,E2,Peterboro,Burton,2-2,Home win,0.3927883744714347,0
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Home win,0.4549331929823238,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Home win,0.3504932897878086,1
+2026-10-17,E2,Wigan,Reading,1-0,Home win,0.33818915512222153,1
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Home win,0.451755086445103,1
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Home win,0.4733450714366228,0
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Home win,0.40891923830253374,1
+2026-10-17,E2,Leicester,Doncaster,2-1,Home win,0.5189224743023138,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Home win,0.41043058556668816,1
+2026-10-17,E2,Barnsley,Cambridge,1-2,Home win,0.26351847056635075,0
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Home win,0.23208365136271075,0
+2026-10-17,F1,Troyes,Lens,1-3,Home win,0.19040048035938795,0
+2026-10-17,F1,Lille,Brest,1-1,Home win,0.6429478591271959,0
+2026-10-17,I1,Venezia,Napoli,1-0,Home win,0.17016291281902998,1
+2026-10-17,I1,Bologna,Inter,1-3,Home win,0.2030671810357827,0
+2026-10-17,I1,Roma,Genoa,2-0,Home win,0.7220868479333659,1
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Home win,0.05748416613202268,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Home win,0.20302047304775034,0
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Home win,0.6505499976770527,1
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Home win,0.5432831250056624,0
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Home win,0.32444049439629663,1
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Home win,0.5684523850253298,0
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Home win,0.4302458574245129,1
+2026-10-17,SC0,Dundee,Rangers,2-2,Home win,0.19705202789067555,0
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Home win,0.23925681349485994,0
+2026-10-17,SP1,Villarreal,Elche,0-0,Home win,0.6678424461508184,0
+2026-10-17,SP1,Betis,Barcelona,2-5,Home win,0.22484359659442107,0
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Home win,0.4472439697896495,0
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Home win,0.38090450830785727,1
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Home win,0.15331521900331832,0
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Home win,0.7507124643610684,1
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Home win,0.5700447154121426,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Home win,0.3697997038911816,0
+2026-10-18,E0,Leeds,Man United,1-1,Home win,0.3727790863021055,0
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Home win,0.5650650867378534,1
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Home win,0.6147452880834288,1
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Home win,0.2037358288750203,0
+2026-10-18,F1,Angers,Marseille,2-5,Home win,0.2525086027876724,0
+2026-10-18,F1,Paris FC,Rennes,4-3,Home win,0.36943869904947885,1
+2026-10-18,F1,Lorient,Monaco,1-0,Home win,0.3191774555074914,1
+2026-10-18,F1,Le Havre,Auxerre,1-3,Home win,0.40391239048644206,0
+2026-10-18,F1,Lyon,Nice,2-1,Home win,0.6094588582662598,1
+2026-10-18,I1,Udinese,Lecce,0-3,Home win,0.4904534648172857,0
+2026-10-18,I1,Fiorentina,Como,1-3,Home win,0.31842734801302564,0
+2026-10-18,I1,Milan,Atalanta,3-2,Home win,0.4780343419827122,1
+2026-10-18,I1,Juventus,Lazio,0-3,Home win,0.4929337509297558,0
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Home win,0.3736673307529492,1
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Home win,0.16798641615100812,0
+2026-10-18,N1,Groningen,Ajax,2-5,Home win,0.3147398898806957,0
+2026-10-18,N1,Twente,Utrecht,1-2,Home win,0.5656003448513759,0
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Home win,0.5847491411031746,0
+2026-10-18,SC0,Celtic,Hearts,7-1,Home win,0.6151262804728741,1
+2026-10-18,SP1,Osasuna,Santander,2-0,Home win,0.5186954498388467,1
+2026-10-18,SP1,Celta,Alaves,2-1,Home win,0.5064154153400116,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Home win,0.30857066017059,0
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Home win,0.7814101823226083,1
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Home win,0.42755866399996373,1
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Home win,0.4009891785733099,0
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Home win,0.5786734878460325,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Home win,0.5555410339306911,1
+2026-10-19,I1,Monza,Cagliari,4-0,Home win,0.28512050698268054,1
+2026-10-19,I1,Parma,Torino,0-3,Home win,0.4132213386356222,0
+2026-10-19,SP1,Getafe,Vallecano,1-1,Home win,0.4251594264839432,0
+2026-10-21,E2,Reading,Leyton Orient,1-0,Home win,0.5026528875298256,1
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Home win,0.40070410889051644,1
+2026-10-17,D1,Schalke 04,Mainz,0-1,Away win,0.44999860761871663,1
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Away win,0.1991877930909026,0
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Away win,0.46520338921729304,0
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Away win,0.6036224538173502,0
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Away win,0.11864527343372311,0
+2026-10-17,E0,Everton,Chelsea,0-2,Away win,0.3142120675274742,1
+2026-10-17,E0,Man City,Ipswich,3-2,Away win,0.05253838090171818,0
+2026-10-17,E0,Fulham,Hull,1-0,Away win,0.1168119873224984,0
+2026-10-17,E0,Brentford,Liverpool,1-2,Away win,0.3171522291860316,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Away win,0.3306179298605173,1
+2026-10-17,E1,Watford,Charlton,2-0,Away win,0.3064798690626371,0
+2026-10-17,E1,Millwall,Lincoln,2-2,Away win,0.26143663468928424,0
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Away win,0.1983544876946211,0
+2026-10-17,E1,Wrexham,Preston,4-1,Away win,0.18651030789079834,0
+2026-10-17,E1,West Brom,Blackburn,3-2,Away win,0.2588247785754386,0
+2026-10-17,E1,Swansea,West Ham,0-1,Away win,0.4775124561132579,1
+2026-10-17,E1,Southampton,Bolton,0-0,Away win,0.14035848029906237,0
+2026-10-17,E1,Norwich,Portsmouth,0-1,Away win,0.2677265341832193,1
+2026-10-17,E1,Derby,Stoke,0-1,Away win,0.26544595707292923,1
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Away win,0.29965659357089086,1
+2026-10-17,E1,Birmingham,QPR,3-0,Away win,0.25962991811839947,0
+2026-10-17,E2,Peterboro,Burton,2-2,Away win,0.33466327528357287,0
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Away win,0.29479474615509366,0
+2026-10-17,E2,Wycombe,Notts County,2-0,Away win,0.3903490192905483,0
+2026-10-17,E2,Wigan,Reading,1-0,Away win,0.3954979598399213,0
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Away win,0.27710754986582525,0
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Away win,0.26315251986227023,1
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Away win,0.32553841098212316,0
+2026-10-17,E2,Leicester,Doncaster,2-1,Away win,0.21876701910767085,0
+2026-10-17,E2,Bradford,Stevenage,2-0,Away win,0.2912773708751108,0
+2026-10-17,E2,Barnsley,Cambridge,1-2,Away win,0.4836821911819595,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Away win,0.511178872260412,1
+2026-10-17,F1,Troyes,Lens,1-3,Away win,0.5727408431124973,1
+2026-10-17,F1,Lille,Brest,1-1,Away win,0.12834108089520896,0
+2026-10-17,I1,Venezia,Napoli,1-0,Away win,0.5934784608468914,0
+2026-10-17,I1,Bologna,Inter,1-3,Away win,0.5474531514222126,1
+2026-10-17,I1,Roma,Genoa,2-0,Away win,0.09397155920372592,0
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Away win,0.8640225995001931,0
+2026-10-17,N1,Telstar,Feyenoord,3-4,Away win,0.5673242587429344,1
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Away win,0.14803966398888857,0
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Away win,0.1938147478245585,0
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Away win,0.4156855501283903,0
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Away win,0.1945948557855829,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Away win,0.2981943434481238,0
+2026-10-17,SC0,Dundee,Rangers,2-2,Away win,0.5587729648605652,0
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Away win,0.4942559262143345,1
+2026-10-17,SP1,Villarreal,Elche,0-0,Away win,0.1292064733825832,0
+2026-10-17,SP1,Betis,Barcelona,2-5,Away win,0.5251992447598924,1
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Away win,0.26772909480934604,0
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Away win,0.32974055293800514,0
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Away win,0.6624765947100054,1
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Away win,0.08970774167721408,0
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Away win,0.19102144064600035,0
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Away win,0.37562998619909765,1
+2026-10-18,E0,Leeds,Man United,1-1,Away win,0.35852562102184204,0
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Away win,0.19303899268293553,0
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Away win,0.16765842816820936,0
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Away win,0.5581410455781124,1
+2026-10-18,F1,Angers,Marseille,2-5,Away win,0.46416577631279743,1
+2026-10-18,F1,Paris FC,Rennes,4-3,Away win,0.3355528746459338,0
+2026-10-18,F1,Lorient,Monaco,1-0,Away win,0.3847203520585589,0
+2026-10-18,F1,Le Havre,Auxerre,1-3,Away win,0.30425768778313317,1
+2026-10-18,F1,Lyon,Nice,2-1,Away win,0.14878939520338244,0
+2026-10-18,I1,Udinese,Lecce,0-3,Away win,0.2332541912656613,1
+2026-10-18,I1,Fiorentina,Como,1-3,Away win,0.375340360849722,1
+2026-10-18,I1,Milan,Atalanta,3-2,Away win,0.2349810829400988,0
+2026-10-18,I1,Juventus,Lazio,0-3,Away win,0.21137787135784947,1
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Away win,0.36454119906718435,0
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Away win,0.6141391614537535,0
+2026-10-18,N1,Groningen,Ajax,2-5,Away win,0.4235646293972383,1
+2026-10-18,N1,Twente,Utrecht,1-2,Away win,0.19162453220668238,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Away win,0.18416939644208652,0
+2026-10-18,SC0,Celtic,Hearts,7-1,Away win,0.1719107025263488,0
+2026-10-18,SP1,Osasuna,Santander,2-0,Away win,0.230770770986835,0
+2026-10-18,SP1,Celta,Alaves,2-1,Away win,0.21996381098082718,0
+2026-10-18,SP1,Malaga,Sociedad,2-5,Away win,0.4042071602824002,1
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Away win,0.07635980014751258,0
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Away win,0.2989410241872405,0
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Away win,0.3155688080534739,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Away win,0.18369131812100634,0
+2026-10-19,E0,Tottenham,Coventry,3-1,Away win,0.18592900964605225,0
+2026-10-19,I1,Monza,Cagliari,4-0,Away win,0.39959269860655533,0
+2026-10-19,I1,Parma,Torino,0-3,Away win,0.28357096862678605,1
+2026-10-19,SP1,Getafe,Vallecano,1-1,Away win,0.27983289920954846,0
+2026-10-21,E2,Reading,Leyton Orient,1-0,Away win,0.24317252300664183,0
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Away win,0.3128706627523827,0
+2026-10-17,D1,Schalke 04,Mainz,0-1,Home or draw,0.5500013923812921,0
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Home or draw,0.8008122069090947,1
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Home or draw,0.5347966107827111,1
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Home or draw,0.39637754618265736,1
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Home or draw,0.8813547265662811,1
+2026-10-17,E0,Everton,Chelsea,0-2,Home or draw,0.6857879324725293,0
+2026-10-17,E0,Man City,Ipswich,3-2,Home or draw,0.9474616190982814,1
+2026-10-17,E0,Fulham,Hull,1-0,Home or draw,0.883188012677501,1
+2026-10-17,E0,Brentford,Liverpool,1-2,Home or draw,0.6828477708139667,0
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Home or draw,0.6693820701394848,0
+2026-10-17,E1,Watford,Charlton,2-0,Home or draw,0.693520130937363,1
+2026-10-17,E1,Millwall,Lincoln,2-2,Home or draw,0.7385633653107181,1
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Home or draw,0.8016455123053784,1
+2026-10-17,E1,Wrexham,Preston,4-1,Home or draw,0.8134896921092012,1
+2026-10-17,E1,West Brom,Blackburn,3-2,Home or draw,0.7411752214245553,1
+2026-10-17,E1,Swansea,West Ham,0-1,Home or draw,0.5224875438867493,0
+2026-10-17,E1,Southampton,Bolton,0-0,Home or draw,0.8596415197009347,1
+2026-10-17,E1,Norwich,Portsmouth,0-1,Home or draw,0.7322734658167871,0
+2026-10-17,E1,Derby,Stoke,0-1,Home or draw,0.7345540429270696,0
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Home or draw,0.7003434064291105,0
+2026-10-17,E1,Birmingham,QPR,3-0,Home or draw,0.7403700818816016,1
+2026-10-17,E2,Peterboro,Burton,2-2,Home or draw,0.6653367247164316,1
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Home or draw,0.7052052538449165,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Home or draw,0.6096509807094548,1
+2026-10-17,E2,Wigan,Reading,1-0,Home or draw,0.6045020401600905,1
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Home or draw,0.7228924501341758,1
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Home or draw,0.7368474801377323,0
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Home or draw,0.6744615890178802,1
+2026-10-17,E2,Leicester,Doncaster,2-1,Home or draw,0.7812329808923292,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Home or draw,0.7087226291248847,1
+2026-10-17,E2,Barnsley,Cambridge,1-2,Home or draw,0.5163178088180423,0
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Home or draw,0.48882112773958364,0
+2026-10-17,F1,Troyes,Lens,1-3,Home or draw,0.4272591568875099,0
+2026-10-17,F1,Lille,Brest,1-1,Home or draw,0.8716589191047894,1
+2026-10-17,I1,Venezia,Napoli,1-0,Home or draw,0.4065215391531096,1
+2026-10-17,I1,Bologna,Inter,1-3,Home or draw,0.45254684857779154,0
+2026-10-17,I1,Roma,Genoa,2-0,Home or draw,0.9060284407962749,1
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Home or draw,0.13597740049981671,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Home or draw,0.43267574125707486,0
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Home or draw,0.8519603360111144,1
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Home or draw,0.8061852521754294,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Home or draw,0.5843144498716074,1
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Home or draw,0.8054051442144053,0
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Home or draw,0.7018056565518698,1
+2026-10-17,SC0,Dundee,Rangers,2-2,Home or draw,0.4412270351394157,1
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Home or draw,0.5057440737856532,0
+2026-10-17,SP1,Villarreal,Elche,0-0,Home or draw,0.8707935266174146,1
+2026-10-17,SP1,Betis,Barcelona,2-5,Home or draw,0.47480075524010995,0
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Home or draw,0.7322709051906563,1
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Home or draw,0.6702594470620042,1
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Home or draw,0.3375234052900049,0
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Home or draw,0.9102922583227875,1
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Home or draw,0.8089785593540002,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Home or draw,0.6243700138009104,0
+2026-10-18,E0,Leeds,Man United,1-1,Home or draw,0.6414743789781622,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Home or draw,0.8069610073170701,1
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Home or draw,0.8323415718317904,1
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Home or draw,0.44185895442188494,0
+2026-10-18,F1,Angers,Marseille,2-5,Home or draw,0.5358342236872039,0
+2026-10-18,F1,Paris FC,Rennes,4-3,Home or draw,0.6644471253540681,1
+2026-10-18,F1,Lorient,Monaco,1-0,Home or draw,0.6152796479414427,1
+2026-10-18,F1,Le Havre,Auxerre,1-3,Home or draw,0.6957423122168644,0
+2026-10-18,F1,Lyon,Nice,2-1,Home or draw,0.8512106047966178,1
+2026-10-18,I1,Udinese,Lecce,0-3,Home or draw,0.7667458087343408,0
+2026-10-18,I1,Fiorentina,Como,1-3,Home or draw,0.6246596391502847,0
+2026-10-18,I1,Milan,Atalanta,3-2,Home or draw,0.7650189170598982,1
+2026-10-18,I1,Juventus,Lazio,0-3,Home or draw,0.7886221286421453,0
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Home or draw,0.6354588009328268,1
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Home or draw,0.38586083854625763,1
+2026-10-18,N1,Groningen,Ajax,2-5,Home or draw,0.576435370602768,0
+2026-10-18,N1,Twente,Utrecht,1-2,Home or draw,0.8083754677933161,0
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Home or draw,0.8158306035579134,1
+2026-10-18,SC0,Celtic,Hearts,7-1,Home or draw,0.8280892974736445,1
+2026-10-18,SP1,Osasuna,Santander,2-0,Home or draw,0.7692292290131673,1
+2026-10-18,SP1,Celta,Alaves,2-1,Home or draw,0.7800361890191703,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Home or draw,0.5957928397175989,0
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Home or draw,0.923640199852486,1
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Home or draw,0.7010589758127608,1
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Home or draw,0.6844311919465247,0
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Home or draw,0.8163086818789976,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Home or draw,0.8140709903539491,1
+2026-10-19,I1,Monza,Cagliari,4-0,Home or draw,0.6004073013934432,1
+2026-10-19,I1,Parma,Torino,0-3,Home or draw,0.7164290313732142,0
+2026-10-19,SP1,Getafe,Vallecano,1-1,Home or draw,0.7201671007904447,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Home or draw,0.7568274769933613,1
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Home or draw,0.6871293372476199,1
+2026-10-17,D1,Schalke 04,Mainz,0-1,Away or draw,0.7080613536498037,1
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Away or draw,0.4528972468953527,1
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Away or draw,0.7211709472438966,0
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Away or draw,0.8202629669385105,1
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Away or draw,0.27979830559260677,0
+2026-10-17,E0,Everton,Chelsea,0-2,Away or draw,0.5826272925844841,1
+2026-10-17,E0,Man City,Ipswich,3-2,Away or draw,0.16578758658412154,0
+2026-10-17,E0,Fulham,Hull,1-0,Away or draw,0.31354995548900755,0
+2026-10-17,E0,Brentford,Liverpool,1-2,Away or draw,0.5923761966046366,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Away or draw,0.5959883033000062,1
+2026-10-17,E1,Watford,Charlton,2-0,Away or draw,0.5870233792424833,0
+2026-10-17,E1,Millwall,Lincoln,2-2,Away or draw,0.5320667980805046,1
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Away or draw,0.45230296936005004,1
+2026-10-17,E1,Wrexham,Preston,4-1,Away or draw,0.4318758325406156,0
+2026-10-17,E1,West Brom,Blackburn,3-2,Away or draw,0.5453460578438705,0
+2026-10-17,E1,Swansea,West Ham,0-1,Away or draw,0.7396771609454076,1
+2026-10-17,E1,Southampton,Bolton,0-0,Away or draw,0.3590795614667143,1
+2026-10-17,E1,Norwich,Portsmouth,0-1,Away or draw,0.5255884380099826,1
+2026-10-17,E1,Derby,Stoke,0-1,Away or draw,0.5468715197059317,1
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Away or draw,0.579541021746248,1
+2026-10-17,E1,Birmingham,QPR,3-0,Away or draw,0.5446100872240849,0
+2026-10-17,E2,Peterboro,Burton,2-2,Away or draw,0.607211625528572,1
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Away or draw,0.5450668070177163,0
+2026-10-17,E2,Wycombe,Notts County,2-0,Away or draw,0.6495067102122183,0
+2026-10-17,E2,Wigan,Reading,1-0,Away or draw,0.6618108448777817,0
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Away or draw,0.5482449135548598,0
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Away or draw,0.5266549285633582,1
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Away or draw,0.5910807616974364,0
+2026-10-17,E2,Leicester,Doncaster,2-1,Away or draw,0.48107752569769596,0
+2026-10-17,E2,Bradford,Stevenage,2-0,Away or draw,0.5895694144332779,0
+2026-10-17,E2,Barnsley,Cambridge,1-2,Away or draw,0.7364815294336934,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Away or draw,0.7679163486373624,1
+2026-10-17,F1,Troyes,Lens,1-3,Away or draw,0.8095995196406329,1
+2026-10-17,F1,Lille,Brest,1-1,Away or draw,0.3570521408727842,1
+2026-10-17,I1,Venezia,Napoli,1-0,Away or draw,0.8298370871809797,0
+2026-10-17,I1,Bologna,Inter,1-3,Away or draw,0.7969328189642171,1
+2026-10-17,I1,Roma,Genoa,2-0,Away or draw,0.2779131520666407,0
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Away or draw,0.9425158338680025,0
+2026-10-17,N1,Telstar,Feyenoord,3-4,Away or draw,0.7969795269522861,1
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Away or draw,0.3494500023230184,0
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Away or draw,0.4567168749943062,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Away or draw,0.6755595056036545,0
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Away or draw,0.43154761497469807,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Away or draw,0.569754142575387,0
+2026-10-17,SC0,Dundee,Rangers,2-2,Away or draw,0.8029479721093138,1
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Away or draw,0.7607431865051938,1
+2026-10-17,SP1,Villarreal,Elche,0-0,Away or draw,0.3321575538491908,1
+2026-10-17,SP1,Betis,Barcelona,2-5,Away or draw,0.7751564034055886,1
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Away or draw,0.5527560302103237,1
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Away or draw,0.6190954916921194,0
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Away or draw,0.8466847809967284,1
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Away or draw,0.24928753563893608,0
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Away or draw,0.42995528458790166,0
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Away or draw,0.6302002961088894,1
+2026-10-18,E0,Leeds,Man United,1-1,Away or draw,0.6272209136978965,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Away or draw,0.43493491326214023,0
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Away or draw,0.3852547119165931,0
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Away or draw,0.7962641711249719,1
+2026-10-18,F1,Angers,Marseille,2-5,Away or draw,0.7474913972123044,1
+2026-10-18,F1,Paris FC,Rennes,4-3,Away or draw,0.6305613009505469,0
+2026-10-18,F1,Lorient,Monaco,1-0,Away or draw,0.6808225444925163,0
+2026-10-18,F1,Le Havre,Auxerre,1-3,Away or draw,0.5960876095136005,1
+2026-10-18,F1,Lyon,Nice,2-1,Away or draw,0.3905411417337692,0
+2026-10-18,I1,Udinese,Lecce,0-3,Away or draw,0.5095465351827563,1
+2026-10-18,I1,Fiorentina,Como,1-3,Away or draw,0.6815726519869423,1
+2026-10-18,I1,Milan,Atalanta,3-2,Away or draw,0.5219656580172816,0
+2026-10-18,I1,Juventus,Lazio,0-3,Away or draw,0.5070662490702484,1
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Away or draw,0.6263326692471359,0
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Away or draw,0.8320135838489924,1
+2026-10-18,N1,Groningen,Ajax,2-5,Away or draw,0.6852601101193422,1
+2026-10-18,N1,Twente,Utrecht,1-2,Away or draw,0.4343996551486761,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Away or draw,0.41525085889691615,1
+2026-10-18,SC0,Celtic,Hearts,7-1,Away or draw,0.38487371952709837,0
+2026-10-18,SP1,Osasuna,Santander,2-0,Away or draw,0.4813045501611964,0
+2026-10-18,SP1,Celta,Alaves,2-1,Away or draw,0.4935845846599062,0
+2026-10-18,SP1,Malaga,Sociedad,2-5,Away or draw,0.6914293398294569,1
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Away or draw,0.21858981767740635,0
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Away or draw,0.5724413360000277,0
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Away or draw,0.5990108214267265,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Away or draw,0.4213265121539717,0
+2026-10-19,E0,Tottenham,Coventry,3-1,Away or draw,0.4444589660693388,0
+2026-10-19,I1,Monza,Cagliari,4-0,Away or draw,0.7148794930173322,0
+2026-10-19,I1,Parma,Torino,0-3,Away or draw,0.5867786613643977,1
+2026-10-19,SP1,Getafe,Vallecano,1-1,Away or draw,0.5748405735160506,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Away or draw,0.4973471124701629,0
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Away or draw,0.5992958911094727,0
+2026-10-17,D1,Schalke 04,Mainz,0-1,Over 1.5 goals,0.8156844170866232,0
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Over 1.5 goals,0.7931333802406828,1
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Over 1.5 goals,0.8161718859632069,0
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Over 1.5 goals,0.8148313919166706,0
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Over 1.5 goals,0.9047811034164481,1
+2026-10-17,E0,Everton,Chelsea,0-2,Over 1.5 goals,0.7922326621991599,1
+2026-10-17,E0,Man City,Ipswich,3-2,Over 1.5 goals,0.8282316806471834,1
+2026-10-17,E0,Fulham,Hull,1-0,Over 1.5 goals,0.7481984473823464,0
+2026-10-17,E0,Brentford,Liverpool,1-2,Over 1.5 goals,0.7736516769217895,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Over 1.5 goals,0.7974961339785241,0
+2026-10-17,E1,Watford,Charlton,2-0,Over 1.5 goals,0.7192648891448734,1
+2026-10-17,E1,Millwall,Lincoln,2-2,Over 1.5 goals,0.7492429058440883,1
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Over 1.5 goals,0.7889332514120598,1
+2026-10-17,E1,Wrexham,Preston,4-1,Over 1.5 goals,0.7356912705187111,1
+2026-10-17,E1,West Brom,Blackburn,3-2,Over 1.5 goals,0.7287338106939274,1
+2026-10-17,E1,Swansea,West Ham,0-1,Over 1.5 goals,0.7786997485767234,0
+2026-10-17,E1,Southampton,Bolton,0-0,Over 1.5 goals,0.7917648278139457,0
+2026-10-17,E1,Norwich,Portsmouth,0-1,Over 1.5 goals,0.7840265045398979,0
+2026-10-17,E1,Derby,Stoke,0-1,Over 1.5 goals,0.7467582174482964,0
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Over 1.5 goals,0.7378891578255052,0
+2026-10-17,E1,Birmingham,QPR,3-0,Over 1.5 goals,0.7457652951665624,1
+2026-10-17,E2,Peterboro,Burton,2-2,Over 1.5 goals,0.7177956861183595,1
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Over 1.5 goals,0.7887137501769252,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Over 1.5 goals,0.7498190866717499,1
+2026-10-17,E2,Wigan,Reading,1-0,Over 1.5 goals,0.7367394592264159,0
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Over 1.5 goals,0.7129828975310586,1
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Over 1.5 goals,0.7693319371596137,1
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Over 1.5 goals,0.729059872916915,1
+2026-10-17,E2,Leicester,Doncaster,2-1,Over 1.5 goals,0.7448190569919553,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Over 1.5 goals,0.6851968517491152,1
+2026-10-17,E2,Barnsley,Cambridge,1-2,Over 1.5 goals,0.7190322897408784,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Over 1.5 goals,0.7792474425600644,1
+2026-10-17,F1,Troyes,Lens,1-3,Over 1.5 goals,0.7155747744488646,1
+2026-10-17,F1,Lille,Brest,1-1,Over 1.5 goals,0.7366776443212282,1
+2026-10-17,I1,Venezia,Napoli,1-0,Over 1.5 goals,0.7412747343121224,0
+2026-10-17,I1,Bologna,Inter,1-3,Over 1.5 goals,0.779640799775995,1
+2026-10-17,I1,Roma,Genoa,2-0,Over 1.5 goals,0.7909198157397872,1
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Over 1.5 goals,0.8374051608552493,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Over 1.5 goals,0.829221930673964,1
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Over 1.5 goals,0.8428444866396266,1
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Over 1.5 goals,0.7500565296321602,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Over 1.5 goals,0.7615643311054313,1
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Over 1.5 goals,0.7491409733425577,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Over 1.5 goals,0.7300638899020078,1
+2026-10-17,SC0,Dundee,Rangers,2-2,Over 1.5 goals,0.7311802123185811,1
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Over 1.5 goals,0.7284671945242838,0
+2026-10-17,SP1,Villarreal,Elche,0-0,Over 1.5 goals,0.7821450074335217,0
+2026-10-17,SP1,Betis,Barcelona,2-5,Over 1.5 goals,0.8139935042779822,1
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Over 1.5 goals,0.7340092884257057,0
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Over 1.5 goals,0.7282565139110108,1
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Over 1.5 goals,0.7698890401819489,0
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Over 1.5 goals,0.8181009814553734,1
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Over 1.5 goals,0.8583974098427081,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Over 1.5 goals,0.8234481843515558,1
+2026-10-18,E0,Leeds,Man United,1-1,Over 1.5 goals,0.7634141886073414,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Over 1.5 goals,0.8096465184205082,1
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Over 1.5 goals,0.7715663252687784,1
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Over 1.5 goals,0.7386021697269529,0
+2026-10-18,F1,Angers,Marseille,2-5,Over 1.5 goals,0.7064999494459411,1
+2026-10-18,F1,Paris FC,Rennes,4-3,Over 1.5 goals,0.754659071800788,1
+2026-10-18,F1,Lorient,Monaco,1-0,Over 1.5 goals,0.7373876380624258,0
+2026-10-18,F1,Le Havre,Auxerre,1-3,Over 1.5 goals,0.7345765750551762,1
+2026-10-18,F1,Lyon,Nice,2-1,Over 1.5 goals,0.7572257534243518,1
+2026-10-18,I1,Udinese,Lecce,0-3,Over 1.5 goals,0.7608407287587544,1
+2026-10-18,I1,Fiorentina,Como,1-3,Over 1.5 goals,0.7453458323923571,1
+2026-10-18,I1,Milan,Atalanta,3-2,Over 1.5 goals,0.7677906561137073,1
+2026-10-18,I1,Juventus,Lazio,0-3,Over 1.5 goals,0.7554103387989263,1
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Over 1.5 goals,0.839732286000186,1
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Over 1.5 goals,0.8124057036219506,1
+2026-10-18,N1,Groningen,Ajax,2-5,Over 1.5 goals,0.8494020327258159,1
+2026-10-18,N1,Twente,Utrecht,1-2,Over 1.5 goals,0.8596661333996786,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Over 1.5 goals,0.8396141914426941,1
+2026-10-18,SC0,Celtic,Hearts,7-1,Over 1.5 goals,0.8305928414468625,1
+2026-10-18,SP1,Osasuna,Santander,2-0,Over 1.5 goals,0.7699072732753425,1
+2026-10-18,SP1,Celta,Alaves,2-1,Over 1.5 goals,0.6984713369535617,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Over 1.5 goals,0.7146265354659378,1
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Over 1.5 goals,0.806477522807493,1
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Over 1.5 goals,0.7391640242694837,1
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Over 1.5 goals,0.7444226208499781,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Over 1.5 goals,0.764969499991828,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Over 1.5 goals,0.7300870532584711,1
+2026-10-19,I1,Monza,Cagliari,4-0,Over 1.5 goals,0.7245138657409309,1
+2026-10-19,I1,Parma,Torino,0-3,Over 1.5 goals,0.7309966153819231,1
+2026-10-19,SP1,Getafe,Vallecano,1-1,Over 1.5 goals,0.6982378801051679,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Over 1.5 goals,0.7652416864756325,0
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Over 1.5 goals,0.7292372637901199,1
+2026-10-17,D1,Schalke 04,Mainz,0-1,Under 3.5 goals,0.6329758652290683,1
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Under 3.5 goals,0.6652873888774068,0
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Under 3.5 goals,0.6264583876965157,1
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Under 3.5 goals,0.6423622818849408,1
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Under 3.5 goals,0.4270635541115008,0
+2026-10-17,E0,Everton,Chelsea,0-2,Under 3.5 goals,0.6501690035583824,1
+2026-10-17,E0,Man City,Ipswich,3-2,Under 3.5 goals,0.5942647944643134,0
+2026-10-17,E0,Fulham,Hull,1-0,Under 3.5 goals,0.7259591063167447,1
+2026-10-17,E0,Brentford,Liverpool,1-2,Under 3.5 goals,0.6818778896334704,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Under 3.5 goals,0.6447345132736146,1
+2026-10-17,E1,Watford,Charlton,2-0,Under 3.5 goals,0.7629296388711954,1
+2026-10-17,E1,Millwall,Lincoln,2-2,Under 3.5 goals,0.7348340675296691,0
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Under 3.5 goals,0.670296003393037,0
+2026-10-17,E1,Wrexham,Preston,4-1,Under 3.5 goals,0.7393218429747511,0
+2026-10-17,E1,West Brom,Blackburn,3-2,Under 3.5 goals,0.749187211868119,0
+2026-10-17,E1,Swansea,West Ham,0-1,Under 3.5 goals,0.6818231943901295,1
+2026-10-17,E1,Southampton,Bolton,0-0,Under 3.5 goals,0.6720914737118523,1
+2026-10-17,E1,Norwich,Portsmouth,0-1,Under 3.5 goals,0.6885184625007786,1
+2026-10-17,E1,Derby,Stoke,0-1,Under 3.5 goals,0.7361729935773632,1
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Under 3.5 goals,0.7394154769588464,1
+2026-10-17,E1,Birmingham,QPR,3-0,Under 3.5 goals,0.7265232021257485,1
+2026-10-17,E2,Peterboro,Burton,2-2,Under 3.5 goals,0.7383368983867555,0
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Under 3.5 goals,0.6564176860178365,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Under 3.5 goals,0.7001558076995786,1
+2026-10-17,E2,Wigan,Reading,1-0,Under 3.5 goals,0.7214917481861787,1
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Under 3.5 goals,0.7500356019581149,0
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Under 3.5 goals,0.6769433708602165,1
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Under 3.5 goals,0.7256889285285546,1
+2026-10-17,E2,Leicester,Doncaster,2-1,Under 3.5 goals,0.7157785186293062,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Under 3.5 goals,0.7726825656469639,1
+2026-10-17,E2,Barnsley,Cambridge,1-2,Under 3.5 goals,0.7397862070438888,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Under 3.5 goals,0.6781959309319797,0
+2026-10-17,F1,Troyes,Lens,1-3,Under 3.5 goals,0.7505299186503765,0
+2026-10-17,F1,Lille,Brest,1-1,Under 3.5 goals,0.7286795428286803,1
+2026-10-17,I1,Venezia,Napoli,1-0,Under 3.5 goals,0.7350991882411033,1
+2026-10-17,I1,Bologna,Inter,1-3,Under 3.5 goals,0.678432699953093,0
+2026-10-17,I1,Roma,Genoa,2-0,Under 3.5 goals,0.6639479044174542,1
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Under 3.5 goals,0.5813134016182658,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Under 3.5 goals,0.6076940267830353,0
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Under 3.5 goals,0.5872354113047041,0
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Under 3.5 goals,0.7399316820354521,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Under 3.5 goals,0.7202095189966717,0
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Under 3.5 goals,0.7344143996314854,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Under 3.5 goals,0.7557451521193435,0
+2026-10-17,SC0,Dundee,Rangers,2-2,Under 3.5 goals,0.7533775843761368,0
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Under 3.5 goals,0.7396092663141582,1
+2026-10-17,SP1,Villarreal,Elche,0-0,Under 3.5 goals,0.6722887474453477,1
+2026-10-17,SP1,Betis,Barcelona,2-5,Under 3.5 goals,0.6208518031388386,0
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Under 3.5 goals,0.7405391592482468,1
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Under 3.5 goals,0.7355942673777353,1
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Under 3.5 goals,0.6832237010452115,1
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Under 3.5 goals,0.61601855672982,1
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Under 3.5 goals,0.5508528416501874,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Under 3.5 goals,0.6193437580044288,1
+2026-10-18,E0,Leeds,Man United,1-1,Under 3.5 goals,0.6898108608431999,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Under 3.5 goals,0.625570294211539,0
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Under 3.5 goals,0.6889493004020999,1
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Under 3.5 goals,0.7285216698814608,1
+2026-10-18,F1,Angers,Marseille,2-5,Under 3.5 goals,0.7590551989641798,0
+2026-10-18,F1,Paris FC,Rennes,4-3,Under 3.5 goals,0.706192511731526,0
+2026-10-18,F1,Lorient,Monaco,1-0,Under 3.5 goals,0.7298301456241694,1
+2026-10-18,F1,Le Havre,Auxerre,1-3,Under 3.5 goals,0.7326358633460899,0
+2026-10-18,F1,Lyon,Nice,2-1,Under 3.5 goals,0.7095286311012868,1
+2026-10-18,I1,Udinese,Lecce,0-3,Under 3.5 goals,0.7059980168323685,1
+2026-10-18,I1,Fiorentina,Como,1-3,Under 3.5 goals,0.7295998326184757,0
+2026-10-18,I1,Milan,Atalanta,3-2,Under 3.5 goals,0.6939691748602482,0
+2026-10-18,I1,Juventus,Lazio,0-3,Under 3.5 goals,0.7173531603062334,1
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Under 3.5 goals,0.5886603930537704,0
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Under 3.5 goals,0.635315431913386,0
+2026-10-18,N1,Groningen,Ajax,2-5,Under 3.5 goals,0.5583908262484001,0
+2026-10-18,N1,Twente,Utrecht,1-2,Under 3.5 goals,0.5407216867803618,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Under 3.5 goals,0.5901879269430625,0
+2026-10-18,SC0,Celtic,Hearts,7-1,Under 3.5 goals,0.6153054716095119,0
+2026-10-18,SP1,Osasuna,Santander,2-0,Under 3.5 goals,0.6930700413517313,1
+2026-10-18,SP1,Celta,Alaves,2-1,Under 3.5 goals,0.766960793231621,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Under 3.5 goals,0.7544972204213214,0
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Under 3.5 goals,0.6379470690688378,0
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Under 3.5 goals,0.7158037835341227,0
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Under 3.5 goals,0.7088366251438913,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Under 3.5 goals,0.6932243502632668,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Under 3.5 goals,0.739448927988881,0
+2026-10-19,I1,Monza,Cagliari,4-0,Under 3.5 goals,0.7544137612235973,0
+2026-10-19,I1,Parma,Torino,0-3,Under 3.5 goals,0.7375108485151247,1
+2026-10-19,SP1,Getafe,Vallecano,1-1,Under 3.5 goals,0.7684886519752511,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Under 3.5 goals,0.6893384159875235,1
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Under 3.5 goals,0.7455995533859396,0
+2026-10-17,D1,Schalke 04,Mainz,0-1,Home team to score,0.7352024253258761,0
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Home team to score,0.843961091260843,1
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Home team to score,0.7281081274401656,1
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Home team to score,0.645307007692467,0
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Home team to score,0.9318543417408094,1
+2026-10-17,E0,Everton,Chelsea,0-2,Home team to score,0.784163764057279,0
+2026-10-17,E0,Man City,Ipswich,3-2,Home team to score,0.9362022818462327,1
+2026-10-17,E0,Fulham,Hull,1-0,Home team to score,0.869228550507631,1
+2026-10-17,E0,Brentford,Liverpool,1-2,Home team to score,0.7713324050791018,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Home team to score,0.7811510724826517,0
+2026-10-17,E1,Watford,Charlton,2-0,Home team to score,0.7535907972701178,1
+2026-10-17,E1,Millwall,Lincoln,2-2,Home team to score,0.7889865466000086,1
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Home team to score,0.8449155013948747,1
+2026-10-17,E1,Wrexham,Preston,4-1,Home team to score,0.8289448991255152,1
+2026-10-17,E1,West Brom,Blackburn,3-2,Home team to score,0.7832866291259318,1
+2026-10-17,E1,Swansea,West Ham,0-1,Home team to score,0.6961330845255703,0
+2026-10-17,E1,Southampton,Bolton,0-0,Home team to score,0.8767031386370504,0
+2026-10-17,E1,Norwich,Portsmouth,0-1,Home team to score,0.8134342471391774,0
+2026-10-17,E1,Derby,Stoke,0-1,Home team to score,0.7871999520686439,0
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Home team to score,0.7699037479575114,0
+2026-10-17,E1,Birmingham,QPR,3-0,Home team to score,0.7917814913979608,1
+2026-10-17,E2,Peterboro,Burton,2-2,Home team to score,0.747893866605948,1
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Home team to score,0.8062559931380789,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Home team to score,0.7437015819415227,1
+2026-10-17,E2,Wigan,Reading,1-0,Home team to score,0.7222862187167682,1
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Home team to score,0.7779114383505822,1
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Home team to score,0.8097695939995232,0
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Home team to score,0.7637166991092258,1
+2026-10-17,E2,Leicester,Doncaster,2-1,Home team to score,0.8161089904947405,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Home team to score,0.7413002163543204,1
+2026-10-17,E2,Barnsley,Cambridge,1-2,Home team to score,0.6679224587861551,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Home team to score,0.6718110439649092,1
+2026-10-17,F1,Troyes,Lens,1-3,Home team to score,0.5892473040076103,1
+2026-10-17,F1,Lille,Brest,1-1,Home team to score,0.8540241944461734,1
+2026-10-17,I1,Venezia,Napoli,1-0,Home team to score,0.5940410237134408,1
+2026-10-17,I1,Bologna,Inter,1-3,Home team to score,0.6558500898320866,1
+2026-10-17,I1,Roma,Genoa,2-0,Home team to score,0.9003278959746037,1
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Home team to score,0.4712215860416731,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Home team to score,0.6839567060856356,1
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Home team to score,0.892628379795609,1
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Home team to score,0.8180642230124495,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Home team to score,0.717993134405992,1
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Home team to score,0.8308422318752776,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Home team to score,0.7582485202783954,1
+2026-10-17,SC0,Dundee,Rangers,2-2,Home team to score,0.6121569091332689,1
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Home team to score,0.6588675453093403,0
+2026-10-17,SP1,Villarreal,Elche,0-0,Home team to score,0.881516295560631,0
+2026-10-17,SP1,Betis,Barcelona,2-5,Home team to score,0.6922790625948341,1
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Home team to score,0.7767769025958452,0
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Home team to score,0.7351631042043688,1
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Home team to score,0.5913596446089628,0
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Home team to score,0.9146541868936019,1
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Home team to score,0.8788405227580202,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Home team to score,0.7803496322858738,1
+2026-10-18,E0,Leeds,Man United,1-1,Home team to score,0.7497043585547281,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Home team to score,0.8492232940991068,1
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Home team to score,0.854224614711898,1
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Home team to score,0.6141808984860504,0
+2026-10-18,F1,Angers,Marseille,2-5,Home team to score,0.6426662152167814,1
+2026-10-18,F1,Paris FC,Rennes,4-3,Home team to score,0.7467119510138116,1
+2026-10-18,F1,Lorient,Monaco,1-0,Home team to score,0.7099891981949293,1
+2026-10-18,F1,Le Havre,Auxerre,1-3,Home team to score,0.7566835950850604,1
+2026-10-18,F1,Lyon,Nice,2-1,Home team to score,0.8496645875596313,1
+2026-10-18,I1,Udinese,Lecce,0-3,Home team to score,0.813849188347032,0
+2026-10-18,I1,Fiorentina,Como,1-3,Home team to score,0.7180611698678886,1
+2026-10-18,I1,Milan,Atalanta,3-2,Home team to score,0.8115567942902635,1
+2026-10-18,I1,Juventus,Lazio,0-3,Home team to score,0.8112540878040848,0
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Home team to score,0.7908559150499866,1
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Home team to score,0.6397424648600903,1
+2026-10-18,N1,Groningen,Ajax,2-5,Home team to score,0.7834160588380626,1
+2026-10-18,N1,Twente,Utrecht,1-2,Home team to score,0.8758756210052817,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Home team to score,0.8779003834383261,1
+2026-10-18,SC0,Celtic,Hearts,7-1,Home team to score,0.8752440664575504,1
+2026-10-18,SP1,Osasuna,Santander,2-0,Home team to score,0.8207210405022701,1
+2026-10-18,SP1,Celta,Alaves,2-1,Home team to score,0.789869302760203,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Home team to score,0.692569005156185,1
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Home team to score,0.9210967293828429,1
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Home team to score,0.7740673287107871,1
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Home team to score,0.760275766993824,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Home team to score,0.8429605650105807,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Home team to score,0.8131973643009243,1
+2026-10-19,I1,Monza,Cagliari,4-0,Home team to score,0.6917223604046816,1
+2026-10-19,I1,Parma,Torino,0-3,Home team to score,0.765473151083523,0
+2026-10-19,SP1,Getafe,Vallecano,1-1,Home team to score,0.7496567877989295,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Home team to score,0.8222305020318196,1
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Home team to score,0.7532786064911383,1
+2026-10-17,D1,Schalke 04,Mainz,0-1,Away team to score,0.8078447270707829,1
+2026-10-17,D1,Werder Bremen,Paderborn,2-2,Away team to score,0.6433727973074093,1
+2026-10-17,D1,Hamburg,Stuttgart,1-0,Away team to score,0.8135066580905508,0
+2026-10-17,D1,Union Berlin,Dortmund,0-0,Away team to score,0.8609284717287167,0
+2026-10-17,D1,Bayern Munich,RB Leipzig,6-1,Away team to score,0.6708376900024816,1
+2026-10-17,E0,Everton,Chelsea,0-2,Away team to score,0.7350444569010752,1
+2026-10-17,E0,Man City,Ipswich,3-2,Away team to score,0.45144290030054246,1
+2026-10-17,E0,Fulham,Hull,1-0,Away team to score,0.5193882153645585,0
+2026-10-17,E0,Brentford,Liverpool,1-2,Away team to score,0.7200402008965611,1
+2026-10-17,E0,Newcastle,Aston Villa,0-1,Away team to score,0.7446470746853482,1
+2026-10-17,E1,Watford,Charlton,2-0,Away team to score,0.6869072069506647,0
+2026-10-17,E1,Millwall,Lincoln,2-2,Away team to score,0.670950949111095,1
+2026-10-17,E1,Middlesbrough,Cardiff,2-2,Away team to score,0.6570565070059681,1
+2026-10-17,E1,Wrexham,Preston,4-1,Away team to score,0.6066622274651771,1
+2026-10-17,E1,West Brom,Blackburn,3-2,Away team to score,0.6636562610980574,1
+2026-10-17,E1,Swansea,West Ham,0-1,Away team to score,0.8131459712290229,1
+2026-10-17,E1,Southampton,Bolton,0-0,Away team to score,0.5952856557935414,0
+2026-10-17,E1,Norwich,Portsmouth,0-1,Away team to score,0.7017835687304466,1
+2026-10-17,E1,Derby,Stoke,0-1,Away team to score,0.6800460118350765,1
+2026-10-17,E1,Bristol City,Sheffield United,0-1,Away team to score,0.6986645275777842,1
+2026-10-17,E1,Birmingham,QPR,3-0,Away team to score,0.6782855707189388,0
+2026-10-17,E2,Peterboro,Burton,2-2,Away team to score,0.7128014698751182,1
+2026-10-17,E2,Milton Keynes Dons,Luton,2-1,Away team to score,0.7332252598684568,1
+2026-10-17,E2,Wycombe,Notts County,2-0,Away team to score,0.7548798433755202,0
+2026-10-17,E2,Wigan,Reading,1-0,Away team to score,0.7583659028769607,0
+2026-10-17,E2,Sheffield Weds,AFC Wimbledon,5-0,Away team to score,0.6638651550770072,0
+2026-10-17,E2,Plymouth,Huddersfield,0-2,Away team to score,0.6987448359242302,1
+2026-10-17,E2,Leyton Orient,Blackpool,2-0,Away team to score,0.7132721001340225,0
+2026-10-17,E2,Leicester,Doncaster,2-1,Away team to score,0.6480077482039299,1
+2026-10-17,E2,Bradford,Stevenage,2-0,Away team to score,0.6681191973048539,0
+2026-10-17,E2,Barnsley,Cambridge,1-2,Away team to score,0.7840401079055282,1
+2026-10-17,F1,Strasbourg,Paris SG,1-3,Away team to score,0.8129019831623787,1
+2026-10-17,F1,Troyes,Lens,1-3,Away team to score,0.8127851494581328,1
+2026-10-17,F1,Lille,Brest,1-1,Away team to score,0.5352765590700337,1
+2026-10-17,I1,Venezia,Napoli,1-0,Away team to score,0.8410794367447441,0
+2026-10-17,I1,Bologna,Inter,1-3,Away team to score,0.8443978570994116,1
+2026-10-17,I1,Roma,Genoa,2-0,Away team to score,0.5336161084094495,0
+2026-10-17,N1,Den Haag,PSV Eindhoven,2-1,Away team to score,0.9451129623860867,1
+2026-10-17,N1,Telstar,Feyenoord,3-4,Away team to score,0.8593656821661771,1
+2026-10-17,N1,Sparta Rotterdam,Willem II,3-2,Away team to score,0.6250291589885845,1
+2026-10-17,SC0,St Johnstone,Dundee United,1-1,Away team to score,0.5919358852491726,1
+2026-10-17,SC0,Kilmarnock,Motherwell,3-2,Away team to score,0.7473415527379978,1
+2026-10-17,SC0,Hibernian,Falkirk,1-2,Away team to score,0.591499825116591,1
+2026-10-17,SC0,Aberdeen,St Mirren,3-1,Away team to score,0.6597053548402857,1
+2026-10-17,SC0,Dundee,Rangers,2-2,Away team to score,0.7972681286971252,1
+2026-10-17,SP1,Espanol,Ath Madrid,0-1,Away team to score,0.7980444204469719,1
+2026-10-17,SP1,Villarreal,Elche,0-0,Away team to score,0.5801319397718858,0
+2026-10-17,SP1,Betis,Barcelona,2-5,Away team to score,0.8539440883919507,1
+2026-10-17,SP1,Valencia,Ath Bilbao,0-0,Away team to score,0.677834548531935,0
+2026-10-17,T1,Erzurumspor,Eyupspor,2-0,Away team to score,0.7156066571563332,0
+2026-10-17,T1,Genclerbirligi,Galatasaray,0-1,Away team to score,0.8736790631694621,1
+2026-10-17,T1,Fenerbahce,Alanyaspor,3-0,Away team to score,0.5440957699405804,0
+2026-10-18,D1,Leverkusen,Freiburg,2-1,Away team to score,0.6963412674665529,1
+2026-10-18,D1,M'gladbach,Hoffenheim,1-2,Away team to score,0.7798976244619902,1
+2026-10-18,E0,Leeds,Man United,1-1,Away team to score,0.7428271459152225,1
+2026-10-18,E0,Brighton,Crystal Palace,5-0,Away team to score,0.6586217462615881,0
+2026-10-18,E0,Bournemouth,Sunderland,2-0,Away team to score,0.6024132366688308,0
+2026-10-18,E0,Nott'm Forest,Arsenal,0-1,Away team to score,0.8142499045508474,1
+2026-10-18,F1,Angers,Marseille,2-5,Away team to score,0.7627124407805375,1
+2026-10-18,F1,Paris FC,Rennes,4-3,Away team to score,0.720836779954813,1
+2026-10-18,F1,Lorient,Monaco,1-0,Away team to score,0.7393475717822563,0
+2026-10-18,F1,Le Havre,Auxerre,1-3,Away team to score,0.6916000511833619,1
+2026-10-18,F1,Lyon,Nice,2-1,Away team to score,0.5702023988568276,1
+2026-10-18,I1,Udinese,Lecce,0-3,Away team to score,0.6761882962261961,1
+2026-10-18,I1,Fiorentina,Como,1-3,Away team to score,0.7552518422604129,1
+2026-10-18,I1,Milan,Atalanta,3-2,Away team to score,0.6804117499169251,1
+2026-10-18,I1,Juventus,Lazio,0-3,Away team to score,0.6554925643297524,1
+2026-10-18,N1,Zwolle,Go Ahead Eagles,4-1,Away team to score,0.7843235458372956,1
+2026-10-18,N1,Cambuur,AZ Alkmaar,2-2,Away team to score,0.8629183621671563,1
+2026-10-18,N1,Groningen,Ajax,2-5,Away team to score,0.8175996712690417,1
+2026-10-18,N1,Twente,Utrecht,1-2,Away team to score,0.69236453091381,1
+2026-10-18,N1,Nijmegen,For Sittard,2-2,Away team to score,0.6680830076439118,1
+2026-10-18,SC0,Celtic,Hearts,7-1,Away team to score,0.6337997352755438,1
+2026-10-18,SP1,Osasuna,Santander,2-0,Away team to score,0.6757408564346544,0
+2026-10-18,SP1,Celta,Alaves,2-1,Away team to score,0.6226261231086203,1
+2026-10-18,SP1,Malaga,Sociedad,2-5,Away team to score,0.7509034922685912,1
+2026-10-18,SP1,Real Madrid,Sevilla,4-1,Away team to score,0.5071400580725729,1
+2026-10-18,T1,Kasimpasa,Samsunspor,4-1,Away team to score,0.7080834343134192,1
+2026-10-18,T1,Kocaelispor,Goztep,1-2,Away team to score,0.7195686116395315,1
+2026-10-18,T1,Buyuksehyr,Gaziantep,2-1,Away team to score,0.6297974100456496,1
+2026-10-19,E0,Tottenham,Coventry,3-1,Away team to score,0.5986380146046755,1
+2026-10-19,I1,Monza,Cagliari,4-0,Away team to score,0.7534842891933601,0
+2026-10-19,I1,Parma,Torino,0-3,Away team to score,0.6926023590596914,1
+2026-10-19,SP1,Getafe,Vallecano,1-1,Away team to score,0.6685446761230556,1
+2026-10-21,E2,Reading,Leyton Orient,1-0,Away team to score,0.6777734653759393,0
+2026-10-21,SP1,Levante,Ath Bilbao,3-1,Away team to score,0.7045809797614683,1

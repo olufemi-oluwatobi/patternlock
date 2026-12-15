@@ -1,0 +1,146 @@
+date,home,away,hg,ag
+2026-08-25,Valencia,Real Betis,0,1
+2026-08-26,Real Madrid,Real Sociedad,4,1
+2026-08-27,Celta de Vigo,Osasuna,1,2
+2026-08-27,FC Barcelona,Athletic Club,2,0
+2026-08-28,Racing Santander,Elche,3,2
+2026-08-28,Deportivo Alavés,Villarreal,1,0
+2026-08-29,Real Sociedad,Espanyol,2,1
+2026-08-29,Sevilla,Atlético Madrid,1,3
+2026-08-29,Levante,Real Betis,5,2
+2026-08-30,Real Madrid,Málaga,4,0
+2026-08-30,Deportivo La Coruña,Valencia,3,1
+2026-08-30,Celta de Vigo,Athletic Club,0,2
+2026-08-31,FC Barcelona,Rayo Vallecano,5,2
+2026-08-31,Osasuna,Getafe,1,0
+2026-09-03,Real Sociedad,Celta de Vigo,0,0
+2026-09-04,Real Betis,Real Madrid,1,0
+2026-09-05,Villarreal,Deportivo La Coruña,2,3
+2026-09-05,Rayo Vallecano,Racing Santander,3,2
+2026-09-05,Athletic Club,Atlético Madrid,3,0
+2026-09-06,Valencia,FC Barcelona,0,5
+2026-09-06,Málaga,Levante,0,0
+2026-09-06,Deportivo Alavés,Osasuna,5,2
+2026-09-06,Espanyol,Sevilla,1,1
+2026-09-07,Getafe,Celta de Vigo,1,1
+2026-09-07,Elche,Real Sociedad,2,3
+2026-09-11,Sevilla,Valencia,1,0
+2026-09-12,Racing Santander,Deportivo Alavés,2,1
+2026-09-12,Osasuna,Espanyol,0,2
+2026-09-12,Real Madrid,Rayo Vallecano,4,1
+2026-09-12,Athletic Club,Elche,1,1
+2026-09-13,Levante,FC Barcelona,2,4
+2026-09-13,Celta de Vigo,Málaga,1,1
+2026-09-13,Real Sociedad,Atlético Madrid,0,3
+2026-09-13,Getafe,Deportivo La Coruña,1,1
+2026-09-14,Villarreal,Real Betis,1,2
+2026-09-15,Elche,Real Madrid,2,3
+2026-09-15,Rayo Vallecano,Espanyol,2,1
+2026-09-15,Deportivo Alavés,Valencia,0,1
+2026-09-16,Atlético Madrid,Osasuna,4,0
+2026-09-16,FC Barcelona,Racing Santander,7,2
+2026-09-16,Deportivo La Coruña,Sevilla,0,1
+2026-09-17,Málaga,Villarreal,1,3
+2026-09-17,Real Betis,Getafe,1,0
+2026-09-18,Espanyol,Elche,1,3
+2026-09-19,Celta de Vigo,Racing Santander,5,0
+2026-09-19,Osasuna,Rayo Vallecano,1,1
+2026-09-19,Athletic Club,Deportivo Alavés,0,0
+2026-09-19,Sevilla,FC Barcelona,1,3
+2026-09-20,Deportivo La Coruña,Real Betis,1,1
+2026-09-20,Valencia,Real Sociedad,2,3
+2026-09-20,Getafe,Málaga,1,0
+2026-09-20,Villarreal,Levante,3,1
+2026-09-20,Atlético Madrid,Real Madrid,2,1
+2026-10-09,Málaga,Espanyol,1,1
+2026-10-10,Deportivo Alavés,Atlético Madrid,1,2
+2026-10-10,Rayo Vallecano,Athletic Club,0,0
+2026-10-10,FC Barcelona,Getafe,3,0
+2026-10-10,Real Madrid,Villarreal,1,0
+2026-10-11,Racing Santander,Valencia,2,2
+2026-10-11,Elche,Celta de Vigo,0,0
+2026-10-11,Real Sociedad,Deportivo La Coruña,3,2
+2026-10-11,Real Betis,Osasuna,5,2
+2026-10-12,Levante,Sevilla,3,3
+2026-10-16,Deportivo La Coruña,Levante,1,1
+2026-10-17,Real Betis,FC Barcelona,2,5
+2026-10-17,Villarreal,Elche,0,0
+2026-10-17,Espanyol,Atlético Madrid,0,1
+2026-10-17,Valencia,Athletic Club,0,0
+2026-10-18,Real Madrid,Sevilla,4,1
+2026-10-18,Osasuna,Racing Santander,2,0
+2026-10-18,Málaga,Real Sociedad,2,5
+2026-10-18,Celta de Vigo,Deportivo Alavés,2,1
+2026-10-19,Getafe,Rayo Vallecano,1,1
+2026-10-21,Levante,Athletic Club,3,1
+2026-10-23,Deportivo Alavés,Málaga,1,1
+2026-10-24,Atlético Madrid,Deportivo La Coruña,1,0
+2026-10-24,Rayo Vallecano,Elche,0,3
+2026-10-24,Racing Santander,Espanyol,2,1
+2026-10-24,Valencia,Villarreal,1,2
+2026-10-25,Athletic Club,Getafe,4,0
+2026-10-25,Real Sociedad,Levante,2,1
+2026-10-25,FC Barcelona,Real Madrid,1,2
+2026-10-25,Celta de Vigo,Real Betis,0,0
+2026-10-26,Sevilla,Osasuna,2,0
+2026-10-30,Villarreal,Espanyol,0,1
+2026-10-31,Rayo Vallecano,Celta de Vigo,3,0
+2026-10-31,FC Barcelona,Deportivo Alavés,6,1
+2026-10-31,Levante,Atlético Madrid,0,2
+2026-10-31,Real Betis,Málaga,2,1
+2026-11-01,Getafe,Sevilla,3,1
+2026-11-01,Athletic Club,Real Sociedad,2,1
+2026-11-01,Elche,Valencia,0,1
+2026-11-01,Racing Santander,Real Madrid,0,3
+2026-11-02,Deportivo La Coruña,Osasuna,2,1
+2026-11-06,Sevilla,Deportivo Alavés,0,0
+2026-11-07,Málaga,Racing Santander,1,2
+2026-11-07,Espanyol,Deportivo La Coruña,0,0
+2026-11-07,Osasuna,Athletic Club,1,1
+2026-11-07,Valencia,Real Madrid,0,3
+2026-11-08,Atlético Madrid,FC Barcelona,1,2
+2026-11-08,Villarreal,Getafe,2,0
+2026-11-08,Real Sociedad,Rayo Vallecano,1,0
+2026-11-08,Elche,Real Betis,0,2
+2026-11-08,Celta de Vigo,Levante,0,0
+2026-11-20,Athletic Club,Espanyol,0,1
+2026-11-21,Sevilla,Real Betis,1,1
+2026-11-21,Real Madrid,Celta de Vigo,2,1
+2026-11-21,Deportivo Alavés,Deportivo La Coruña,3,1
+2026-11-21,Rayo Vallecano,Valencia,0,1
+2026-11-22,FC Barcelona,Villarreal,3,2
+2026-11-22,Racing Santander,Real Sociedad,3,2
+2026-11-22,Osasuna,Málaga,1,0
+2026-11-22,Getafe,Atlético Madrid,0,3
+2026-11-23,Levante,Elche,1,1
+2026-11-27,Levante,Racing Santander,1,3
+2026-11-28,Elche,Atlético Madrid,2,3
+2026-11-28,Real Madrid,Deportivo Alavés,1,2
+2026-11-28,Málaga,Athletic Club,3,4
+2026-11-28,Real Betis,Rayo Vallecano,0,1
+2026-11-29,Real Sociedad,Sevilla,2,4
+2026-11-29,Valencia,Osasuna,1,1
+2026-11-29,Deportivo La Coruña,FC Barcelona,1,5
+2026-11-29,Celta de Vigo,Villarreal,1,2
+2026-11-30,Espanyol,Getafe,0,0
+2026-12-02,Real Sociedad,Real Madrid,0,4
+2026-12-02,FC Barcelona,Atlético Madrid,2,1
+2026-12-04,Deportivo Alavés,Espanyol,2,2
+2026-12-05,FC Barcelona,Celta de Vigo,4,1
+2026-12-05,Racing Santander,Deportivo La Coruña,1,2
+2026-12-05,Rayo Vallecano,Levante,2,1
+2026-12-05,Villarreal,Real Sociedad,3,1
+2026-12-06,Atlético Madrid,Real Betis,5,6
+2026-12-06,Athletic Club,Real Madrid,1,1
+2026-12-06,Getafe,Valencia,0,3
+2026-12-06,Osasuna,Elche,2,0
+2026-12-07,Sevilla,Málaga,6,1
+2026-12-11,Elche,Sevilla,0,0
+2026-12-12,Real Betis,Racing Santander,1,1
+2026-12-12,Levante,Deportivo Alavés,3,3
+2026-12-12,Villarreal,Rayo Vallecano,2,0
+2026-12-12,Málaga,FC Barcelona,0,6
+2026-12-13,Deportivo La Coruña,Athletic Club,1,1
+2026-12-13,Real Sociedad,Getafe,2,0
+2026-12-13,Atlético Madrid,Valencia,2,2
+2026-12-13,Real Madrid,Osasuna,5,0

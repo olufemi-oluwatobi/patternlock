@@ -1,0 +1,11 @@
+/* Patternlock brand tokens — taken from the logo files and share cards */
+:root{
+  --pl-ink:#0e0e0c;      /* background, near-black */
+  --pl-lemon:#fff23d;    /* brand yellow: mark, "lock", highlights */
+  --pl-paper:#f4f4ee;    /* off-white text, "pattern" */
+  --pl-surface:#1c1c19;  /* cards */
+  --pl-line:#2a2a26;     /* borders, unlit pattern dots */
+  --pl-muted:#8a8a82;    /* secondary text */
+  --pl-soft:#c9c9c0;     /* tagline grey */
+  --pl-font:'Space Grotesk',Inter,system-ui,sans-serif;
+}

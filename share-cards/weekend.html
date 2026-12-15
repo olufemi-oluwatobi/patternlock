@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1760px;background:#0e0e0c;color:#f4f4ee;font-family:'Space Grotesk',Inter,sans-serif;padding:110px 118px 90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:60px;font-weight:700;letter-spacing:-1.5px}.logo b{color:#fff23d;font-weight:700}
+.pill{background:#fff23d;color:#0e0e0c;font-weight:700;font-size:30px;letter-spacing:5px;padding:18px 32px;border-radius:40px}
+h1{font-size:118px;font-weight:700;letter-spacing:-4px;line-height:1.05;margin-top:80px}
+h1 span{color:#fff23d}
+.sub{font-size:38px;color:#c9c9c0;margin:30px 0 50px}
+.day{font-size:28px;letter-spacing:5px;color:#fff23d;font-weight:700;margin:40px 0 8px}
+table{width:100%;border-collapse:collapse}
+th{font-size:26px;letter-spacing:4px;color:#8a8a82;text-align:left;font-weight:500;padding:16px 12px;border-bottom:1px solid #2a2a26}
+th.r,td.r{text-align:right}
+td{padding:22px 12px;border-bottom:1px solid #2a2a26;vertical-align:middle}
+.t{font-size:44px}.m{font-size:28px;color:#8a8a82;margin-top:6px}
+.mk{font-size:40px}
+.c{font-size:40px;font-weight:700;color:#fff23d}
+.bar{width:176px;height:10px;background:#2a2a26;border-radius:6px;margin:12px 0 0 auto}.bar i{display:block;height:100%;background:#fff23d;border-radius:6px}
+.o{font-size:42px}
+.tot{display:flex;gap:36px;margin-top:60px}
+.box{flex:1;background:#fff23d;color:#0e0e0c;border-radius:40px;padding:44px 52px}
+.box .l{font-size:34px;font-weight:500}.box .n{font-size:110px;font-weight:700;letter-spacing:-4px;line-height:1.1}
+.box.dk{background:#1c1c19;color:#f4f4ee}.box.dk .n{color:#fff23d}
+.foot{font-size:28px;color:#8a8a82;line-height:1.6;margin-top:60px}
+</style></head><body>
+<div class="top"><div class="logo">pattern<b>lock</b></div><div class="pill">THE GOLDEN GAMES · 21–22 NOV</div></div>
+<h1>39 games scanned.<br><span>9 handpicked.</span></h1>
+<div class="sub">Football · top five leagues · rated by our model · posted before kick-off</div>
+<table>
+<tr><th>PICK</th><th>MARKET</th><th class="r">CHANCE</th><th class="r">FAIR ODDS</th></tr>
+</table>
+<div class="day">SATURDAY 21 NOV</div>
+<table id="sat"></table>
+<div class="day">SUNDAY 22 NOV</div>
+<table id="sun"></table>
+<div class="tot">
+<div class="box"><div class="l">Saturday · 4 legs</div><div class="n">3.88</div></div>
+<div class="box"><div class="l">Sunday · 5 legs</div><div class="n">5.83</div></div>
+<div class="box dk"><div class="l">Our 65%+ picks so far</div><div class="n">22/25</div></div>
+</div>
+<div class="foot">Fair odds = 1 ÷ our chance; your bookmaker's price will be a little lower. Track record: 22 of 25 football picks rated 65%+ came in, 17 Oct – 6 Nov 2026. Past results don't guarantee future ones. 18+ · Play responsibly.</div>
+<script>
+const sat=[["Real Madrid","v Celta Vigo · La Liga",77],["Leverkusen","v Paderborn · Bundesliga",72],["Lazio","v Lecce · Serie A",70],["Napoli","v Torino · Serie A",67]];
+const sun=[["Marseille","v Le Mans · Ligue 1",76],["Barcelona","v Villarreal · La Liga",76],["Juventus","v Venezia · Serie A",70],["Milan","v Frosinone · Serie A",65],["Brighton","at Hull City · Premier League",65]];
+const P={77:.766,72:.719,70:.699,67:.669,76:.76,65:.651};
+function fill(id,rows){document.getElementById(id).innerHTML=rows.map(r=>`<tr><td style="width:44%"><div class="t">${r[0]}</div><div class="m">${r[1]}</div></td><td class="mk" style="width:24%">To win</td><td class="r" style="width:18%"><div class="c">${r[2]}%</div><div class="bar"><i style="width:${r[2]}%"></i></div></td><td class="r o">${(1/(r[3]||P[r[2]])).toFixed(2)}</td></tr>`).join('')}
+sat[0][3]=.766;sat[1][3]=.719;sat[2][3]=.699;sat[3][3]=.669;
+sun[0][3]=.762;sun[1][3]=.758;sun[2][3]=.699;sun[3][3]=.653;sun[4][3]=.650;
+fill('sat',sat);fill('sun',sun);
+// align header columns
+document.querySelectorAll('table')[0].querySelectorAll('th').forEach((t,i)=>t.style.width=['44%','24%','18%','14%'][i]);
+</script></body></html>

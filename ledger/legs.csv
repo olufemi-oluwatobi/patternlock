@@ -1,0 +1,32 @@
+date,sport,league,leg,kickoff,chance,habit,fair_odds,result,score
+2026-11-28,football,SP1,Real Madrid beat Alaves,20:00,0.801,,1.25,lost,1-2
+2026-11-28,football,I1,Inter beat Genoa,19:45,0.785,,1.27,won,4-0
+2026-11-28,football,F1,PSG beat Lorient,19:45,0.777,,1.29,won,2-0
+2026-11-29,football,I1,Roma beat Monza,17:00,0.794,,1.26,won,4-0
+2026-11-29,football,SP1,Barcelona beat Deportivo (away),15:15,0.767,,1.30,won,5-1
+2026-12-02,football,E0,Liverpool beat Sunderland,,0.70,backfill (after the fact),1.42,WON,2-1
+2026-12-02,football,SP1,Barcelona beat Ath Madrid,,0.68,backfill (after the fact),1.46,WON,2-1
+2026-12-04,football,D1,Bayern Munich beat Paderborn,,0.87,backfill (after the fact),1.15,WON,1-0
+2026-12-05,football,SP1,Barcelona beat Celta,,0.83,backfill (after the fact),1.20,WON,4-1
+2026-12-05,football,E0,Bournemouth beat Hull,,0.77,backfill (after the fact),1.30,lost,0-2
+2026-12-05,football,I1,Napoli beat Lecce,,0.74,backfill (after the fact),1.36,lost,0-1
+2026-12-05,football,F1,Lens beat Le Havre,,0.72,backfill (after the fact),1.39,lost,0-1
+2026-12-05,football,D1,Leverkusen beat M'gladbach,,0.71,backfill (after the fact),1.40,WON,3-1
+2026-12-05,football,F1,Monaco beat Angers,,0.70,backfill (after the fact),1.43,WON,2-1
+2026-12-05,football,I1,Inter (away) beat Frosinone,,0.69,backfill (after the fact),1.44,lost,4-4
+2026-12-05,football,E0,Leeds beat Ipswich,,0.68,backfill (after the fact),1.47,WON,2-1
+2026-12-05,football,F1,Lille beat Auxerre,,0.68,backfill (after the fact),1.48,lost,1-1
+2026-12-05,football,E0,Man United beat Coventry,,0.67,backfill (after the fact),1.50,WON,3-1
+2026-12-05,football,F1,Paris FC beat Le Mans,,0.66,backfill (after the fact),1.52,lost,0-0
+2026-12-06,football,I1,Milan beat Parma,,0.71,backfill (after the fact),1.41,WON,1-0
+2026-12-06,football,D1,Dortmund (away) beat Schalke 04,,0.67,backfill (after the fact),1.49,WON,0-1
+2026-12-06,football,I1,Juventus beat Udinese,,0.65,backfill (after the fact),1.53,WON,4-0
+2026-12-12,football,SP1,Barcelona (away) v Malaga,,0.83,backfill v2 (after the fact),1.21,WON,0-6
+2026-12-12,football,F1,Paris SG v Paris FC,,0.77,backfill v2 (after the fact),1.30,WON,2-0
+2026-12-12,football,D1,Dortmund v Augsburg,,0.68,backfill v2 (after the fact),1.46,WON,4-2
+2026-12-12,football,SP1,Betis v Santander,,0.67,backfill v2 (after the fact),1.49,lost,1-1
+2026-12-13,football,I1,Inter v Torino,,0.80,backfill v2 (after the fact),1.25,lost,3-3
+2026-12-13,football,SP1,Real Madrid v Osasuna,,0.80,backfill v2 (after the fact),1.25,WON,5-0
+2026-12-13,football,D1,Bayern Munich (away) v Hoffenheim,,0.66,backfill v2 (after the fact),1.51,lost,3-1
+2026-12-14,football,I1,Juventus v Monza,,0.71,backfill v2 (after the fact),1.41,pending,
+2026-12-08,football,UCL,Bayern Munich v Slavia Prague,20:00,0.85,UCL model v0 (pre-match),1.18,lost,3-5

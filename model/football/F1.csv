@@ -1,0 +1,118 @@
+date,home,away,hg,ag
+2026-08-28,LOSC Lille,Paris Saint Germain,2,2
+2026-08-29,Strasbourg,Lens,2,1
+2026-08-29,Olympique Lyonnais,Le Havre,1,1
+2026-08-29,Lorient,Troyes,1,2
+2026-08-29,Brest,Toulouse,2,2
+2026-08-29,Auxerre,Angers SCO,1,3
+2026-08-30,Paris,Nice,3,0
+2026-08-30,Rennes,Le Mans,3,2
+2026-08-30,Monaco,Olympique Marseille,2,0
+2026-09-03,Toulouse,LOSC Lille,0,1
+2026-09-04,Paris Saint Germain,Monaco,1,2
+2026-09-04,Olympique Lyonnais,Auxerre,3,1
+2026-09-05,Le Havre,Brest,1,2
+2026-09-05,Lens,Lorient,0,1
+2026-09-05,Nice,Le Mans,1,1
+2026-09-06,Troyes,Strasbourg,2,6
+2026-09-06,Angers SCO,Rennes,1,2
+2026-09-06,Olympique Marseille,Paris,2,3
+2026-09-11,Rennes,Olympique Marseille,1,0
+2026-09-12,Strasbourg,Monaco,1,1
+2026-09-12,Paris,Olympique Lyonnais,0,0
+2026-09-12,Auxerre,Nice,1,0
+2026-09-12,Lorient,Toulouse,2,2
+2026-09-12,Le Havre,Angers SCO,0,0
+2026-09-13,LOSC Lille,Troyes,2,0
+2026-09-13,Le Mans,Lens,2,2
+2026-09-13,Brest,Paris Saint Germain,0,1
+2026-09-18,Monaco,Lens,2,1
+2026-09-19,Angers SCO,Troyes,2,0
+2026-09-19,Olympique Lyonnais,Rennes,4,0
+2026-09-19,Paris,Strasbourg,2,1
+2026-09-19,Le Mans,Lorient,2,1
+2026-09-19,Toulouse,Le Havre,3,2
+2026-09-20,Olympique Marseille,Paris Saint Germain,1,2
+2026-09-20,Auxerre,Brest,2,1
+2026-09-20,Nice,LOSC Lille,2,1
+2026-10-09,Lens,Olympique Lyonnais,2,1
+2026-10-10,Paris Saint Germain,Le Mans,3,1
+2026-10-10,Lorient,Paris,1,0
+2026-10-10,Monaco,Toulouse,2,2
+2026-10-10,Brest,Angers SCO,5,1
+2026-10-10,LOSC Lille,Le Havre,1,0
+2026-10-11,Troyes,Olympique Marseille,0,2
+2026-10-11,Nice,Strasbourg,2,1
+2026-10-11,Rennes,Auxerre,4,1
+2026-10-16,Le Mans,Toulouse,0,3
+2026-10-17,Strasbourg,Paris Saint Germain,1,3
+2026-10-17,Troyes,Lens,1,3
+2026-10-17,LOSC Lille,Brest,1,1
+2026-10-18,Paris,Rennes,4,3
+2026-10-18,Le Havre,Auxerre,1,3
+2026-10-18,Angers SCO,Olympique Marseille,2,5
+2026-10-18,Olympique Lyonnais,Nice,2,1
+2026-10-18,Lorient,Monaco,1,0
+2026-10-23,Brest,Nice,1,2
+2026-10-24,Lens,Paris,2,1
+2026-10-25,Monaco,LOSC Lille,1,1
+2026-10-25,Olympique Marseille,Le Havre,4,3
+2026-10-25,Toulouse,Troyes,0,0
+2026-10-25,Rennes,Strasbourg,3,0
+2026-10-25,Auxerre,Le Mans,1,1
+2026-10-25,Angers SCO,Lorient,0,0
+2026-10-26,Paris Saint Germain,Olympique Lyonnais,2,0
+2026-10-30,Le Havre,Paris Saint Germain,1,5
+2026-10-30,LOSC Lille,Lens,1,0
+2026-10-30,Nice,Rennes,5,2
+2026-10-31,Troyes,Le Mans,2,0
+2026-11-01,Olympique Lyonnais,Angers SCO,2,0
+2026-11-01,Strasbourg,Auxerre,5,1
+2026-11-01,Olympique Marseille,Toulouse,2,0
+2026-11-01,Paris,Monaco,3,1
+2026-11-02,Lorient,Brest,0,2
+2026-11-06,Toulouse,Strasbourg,3,1
+2026-11-07,Paris Saint Germain,Troyes,1,0
+2026-11-07,Auxerre,Paris,0,1
+2026-11-08,Lens,Olympique Marseille,1,2
+2026-11-08,Le Havre,Lorient,0,2
+2026-11-08,Le Mans,Monaco,1,1
+2026-11-08,Rennes,LOSC Lille,1,2
+2026-11-08,Brest,Olympique Lyonnais,2,0
+2026-11-08,Angers SCO,Nice,0,2
+2026-11-20,Troyes,Le Havre,3,1
+2026-11-21,Nice,Paris Saint Germain,2,3
+2026-11-21,Lens,Toulouse,1,1
+2026-11-21,LOSC Lille,Olympique Lyonnais,0,1
+2026-11-21,Monaco,Auxerre,1,1
+2026-11-21,Strasbourg,Brest,0,1
+2026-11-22,Paris,Angers SCO,4,0
+2026-11-22,Olympique Marseille,Le Mans,2,3
+2026-11-22,Lorient,Rennes,1,1
+2026-11-27,Brest,Paris,1,0
+2026-11-28,Le Havre,Strasbourg,1,3
+2026-11-28,Le Mans,LOSC Lille,2,1
+2026-11-28,Nice,Troyes,4,1
+2026-11-28,Angers SCO,Lens,2,5
+2026-11-28,Paris Saint Germain,Lorient,2,0
+2026-11-29,Auxerre,Olympique Marseille,0,2
+2026-11-29,Toulouse,Rennes,3,2
+2026-11-29,Olympique Lyonnais,Monaco,1,3
+2026-12-04,Toulouse,Paris Saint Germain,0,2
+2026-12-05,Lens,Le Havre,0,1
+2026-12-05,LOSC Lille,Auxerre,1,1
+2026-12-05,Strasbourg,Lorient,0,2
+2026-12-05,Monaco,Angers SCO,2,1
+2026-12-05,Paris,Le Mans,0,0
+2026-12-06,Rennes,Brest,4,3
+2026-12-06,Troyes,Olympique Lyonnais,1,2
+2026-12-06,Olympique Marseille,Nice,1,0
+2026-12-11,Auxerre,Toulouse,1,1
+2026-12-12,Paris Saint Germain,Paris,2,0
+2026-12-12,Angers SCO,Strasbourg,1,0
+2026-12-12,Brest,Troyes,0,1
+2026-12-12,Le Havre,Le Mans,2,0
+2026-12-12,Nice,Lens,1,2
+2026-12-13,Lorient,LOSC Lille,2,0
+2026-12-13,Rennes,Monaco,4,2
+2026-12-13,Olympique Lyonnais,Olympique Marseille,1,2

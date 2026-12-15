@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patternlock · Explore football</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0c}
+a{color:#fff23d}a:hover{color:#fffa9e}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 2440px; box-sizing: border-box; background: #0e0e0c; color: #f4f4ee; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; display: flex; flex-direction: column; position: relative">
+
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="25" cy="5" r="2.2" fill="#2a2a26"></circle><circle cx="25" cy="15" r="2.2" fill="#2a2a26"></circle><circle cx="15" cy="25" r="2.2" fill="#2a2a26"></circle><circle cx="25" cy="25" r="2.2" fill="#2a2a26"></circle><path d="M5 25V5h10v10H5" fill="none" stroke="#fff23d" stroke-width="3.4" stroke-linejoin="round"></path><circle cx="5" cy="25" r="3.6" fill="#0e0e0c" stroke="#fff23d" stroke-width="3"></circle></svg>
+<span style="font-size: 22px; font-weight: 700; letter-spacing: -0.5px">pattern<span style="color: #fff23d">lock</span></span>
+</div>
+<div style="display: flex; gap: 8px">
+<button aria-label="Search" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #2a2a26; background: #1c1c19; color: #f4f4ee; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #fff23d; color: #0e0e0c; font-weight: 700; font-size: 15px">Log in</button>
+</div>
+</header>
+
+<nav aria-label="Sections" style="display: flex; gap: 20px; padding: 6px 20px 0; border-bottom: 1px solid #2a2a26; font-size: 16px; white-space: nowrap; overflow: hidden">
+<a href="#" style="color: #8a8a82; text-decoration: none; padding-bottom: 12px">Today</a>
+<a href="#" style="color: #8a8a82; text-decoration: none; padding-bottom: 12px">Live</a>
+<span style="color: #2a2a26">|</span>
+<a href="#" style="color: #f4f4ee; text-decoration: none; font-weight: 600; padding-bottom: 10px; border-bottom: 3px solid #fff23d">Football</a>
+<a href="#" style="color: #8a8a82; text-decoration: none; padding-bottom: 12px">Champions League</a>
+<a href="#" style="color: #8a8a82; text-decoration: none; padding-bottom: 12px">Tennis</a>
+</nav>
+
+<div style="display: flex; gap: 8px; padding: 16px 20px 4px; flex-wrap: wrap">
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1.5px solid #fff23d; background: #1c1c19; color: #f4f4ee; font-size: 14px; font-weight: 600">All leagues</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1c1c19; color: #c9c9c0; font-size: 14px">Premier League</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1c1c19; color: #c9c9c0; font-size: 14px">La Liga</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1c1c19; color: #c9c9c0; font-size: 14px">Bundesliga</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1c1c19; color: #c9c9c0; font-size: 14px">Serie A</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1c1c19; color: #c9c9c0; font-size: 14px">Ligue 1</button>
+</div>
+
+<section style="margin: 12px 20px 4px; padding: 14px 16px; border-radius: 16px; background: #1c1c19; border: 1px solid #2a2a26; display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #8a8a82">This weekend · 18–20 Dec</span>
+<span style="font-size: 17px; font-weight: 600">37 games rated · <span style="color: #fff23d">9 picks</span> at 65%+</span>
+</div>
+<button style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #2a2a26; background: #0e0e0c; color: #f4f4ee; font-size: 13px">65%+ only</button>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 12px 20px 120px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<a href="Match.dc.html" style="text-decoration: none; color: inherit; display: block">
+<article style="background: #1c1c19; border: 1px solid #2a2a26; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 9px; background: #2a2a26; color: #fff23d; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{c.abbr}}</span>
+<span style="font-size: 15px; font-weight: 600">{{c.league}}</span>
+</div>
+<span style="font-size: 13px; color: #8a8a82">{{c.when}}</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; background: #0e0e0c; border-radius: 16px; padding: 16px 10px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 15px; font-weight: 600">{{c.home}}</span>
+<span style="font-size: 13px; color: #c9c9c0">Us {{c.hp}}%</span>
+<span style="font-size: 13px; color: #8a8a82">Mkt {{c.hm}}¢</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-size: 11px; letter-spacing: 1.5px; color: #8a8a82">OUR CHANCE</span>
+<sc-if value="{{c.isPick}}" hint-placeholder-val="{{true}}"><span style="font-size: 40px; font-weight: 700; color: #4ade80; line-height: 1.1">{{c.our}}%</span></sc-if>
+<sc-if value="{{c.isFade}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #f87171; line-height: 1.1">{{c.our}}%</span></sc-if>
+<sc-if value="{{c.isPass}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #c9c9c0; line-height: 1.1">{{c.our}}%</span></sc-if>
+<span style="font-size: 12px; color: #c9c9c0">{{c.side}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+<span style="font-size: 15px; font-weight: 600">{{c.away}}</span>
+<span style="font-size: 13px; color: #c9c9c0">Us {{c.ap}}%</span>
+<span style="font-size: 13px; color: #8a8a82">Mkt {{c.am}}¢</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #8a8a82">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 58px">Us</span><div style="flex: 1; height: 6px; border-radius: 3px; background: #2a2a26"><div style="height: 6px; border-radius: 3px; background: #fff23d; width: {{c.our}}%"></div></div><span style="width: 34px; text-align: right; color: #f4f4ee">{{c.our}}%</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 58px">Market</span><div style="flex: 1; height: 6px; border-radius: 3px; background: #2a2a26"><div style="height: 6px; border-radius: 3px; background: #8a8a82; width: {{c.mkt}}%"></div></div><span style="width: 34px; text-align: right; color: #f4f4ee">{{c.mkt}}¢</span></div>
+</div>
+
+<sc-if value="{{c.isPick}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #12301f; border: 1px solid #1f5c38">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #4ade80"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>PICK</span>
+<span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
+</div>
+</sc-if>
+<sc-if value="{{c.isFade}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #3a1616; border: 1px solid #6b2626">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #f87171"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v10M12 19v.5"></path></svg>OVERPRICED</span>
+<span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
+</div>
+</sc-if>
+<sc-if value="{{c.isPass}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #23231f; border: 1px solid #2a2a26">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #c9c9c0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 12h12"></path></svg>PASS</span>
+<span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
+</div>
+</sc-if>
+</article>
+</a>
+</sc-for>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 40px; background: #1c1c19; border: 1px solid #2a2a26">
+<a href="#" aria-label="Explore" style="width: 64px; height: 56px; border-radius: 28px; background: #fff23d; color: #0e0e0c; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg></a>
+<a href="#" aria-label="My picks" style="width: 64px; height: 56px; border-radius: 28px; color: #c9c9c0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></a>
+<a href="Record.dc.html" aria-label="Track record" style="width: 64px; height: 56px; border-radius: 28px; color: #c9c9c0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></a>
+<a href="#" aria-label="Menu" style="width: 64px; height: 56px; border-radius: 28px; color: #c9c9c0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = (k) => ({ isPick: k === 'pick', isFade: k === 'fade', isPass: k === 'pass' });
+    const cards = [
+      { abbr: 'BL', league: 'Bundesliga', when: 'Fri 18 Dec · 19:30', home: 'Bayern', away: 'Werder Bremen', hp: 83, ap: 6, hm: 71, am: 14, our: 83, mkt: 71, side: 'Bayern to win', note: 'We rate it 12 points higher than the price', ...v('pick') },
+      { abbr: 'LL', league: 'La Liga', when: 'Sat 19 Dec · 20:00', home: 'Barcelona', away: 'Real Sociedad', hp: 85, ap: 5, hm: 87, am: 5, our: 85, mkt: 87, side: 'Barcelona to win', note: 'Safe pick, but priced about right', ...v('pick') },
+      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 15:00', home: 'Man City', away: 'Hull', hp: 83, ap: 5, hm: 80, am: 8, our: 83, mkt: 80, side: 'Man City to win', note: 'Small edge of 3 points', ...v('pick') },
+      { abbr: 'PL', league: 'Premier League', when: 'Sun 20 Dec · 16:30', home: 'Arsenal', away: 'Man United', hp: 70, ap: 12, hm: 71, am: 12, our: 70, mkt: 71, side: 'Arsenal to win', note: 'Over our bar, priced fairly', ...v('pick') },
+      { abbr: 'LL', league: 'La Liga', when: 'Sun 20 Dec · 20:00', home: 'Deportivo', away: 'Real Madrid', hp: 14, ap: 67, hm: 11, am: 75, our: 67, mkt: 75, side: 'Real Madrid to win', note: 'Market pays 75¢ for a 67% chance', ...v('fade') },
+      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 17:30', home: 'Liverpool', away: 'Tottenham', hp: 63, ap: 14, hm: 49, am: 26, our: 63, mkt: 49, side: 'Liverpool to win', note: 'Under our 65% bar', ...v('pass') },
+    ];
+    return { cards };
+  }
+}
+</script>
+</body>
+</html>

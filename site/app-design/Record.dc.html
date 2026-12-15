@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patternlock · Track record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0e0e0c}
+a{color:#fff23d}a:hover{color:#fffa9e}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1120px; box-sizing: border-box; background: #0e0e0c; color: #f4f4ee; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; padding: 20px 20px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #1c1c19; border: 1px solid #2a2a26; color: #f4f4ee; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></a>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">Track record</h1>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #c9c9c0">Every pick rated. Every result posted, wins and losses.</p>
+
+<section style="padding: 18px; border-radius: 22px; background: #1c1c19; border: 1px solid #2a2a26; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #8a8a82">Football · 65%+ picks · 17 Oct – 13 Dec</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 52px; font-weight: 700; line-height: 1; color: #fff23d">76%</span><span style="font-size: 16px; color: #c9c9c0">48 of 63 won</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Week by week</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; background: #1c1c19; border: 1px solid #2a2a26">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 6px 0">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{w.label}}</span><span style="color: #c9c9c0">{{w.won}} of {{w.n}} · <span style="color: #f4f4ee; font-weight: 600">{{w.pct}}%</span></span></div>
+<div style="height: 8px; border-radius: 4px; background: #2a2a26"><div style="height: 8px; border-radius: 4px; background: #fff23d; width: {{w.pct}}%"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 14px; border-radius: 16px; background: #1c1c19; border: 1px solid #2a2a26; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8a8a82">Past seasons test</span><span style="font-size: 24px; font-weight: 700">73%</span><span style="font-size: 12px; color: #c9c9c0; line-height: 1.35">65%+ picks, top five leagues</span></div>
+<div style="padding: 14px; border-radius: 16px; background: #1c1c19; border: 1px solid #2a2a26; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #8a8a82">Champions League</span><span style="font-size: 24px; font-weight: 700">9 of 12</span><span style="font-size: 12px; color: #c9c9c0; line-height: 1.35">New model, small sample</span></div>
+</section>
+
+<section style="padding: 16px; border-radius: 16px; background: #23231f; border: 1px solid #2a2a26; display: flex; gap: 12px; align-items: flex-start">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff23d" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #c9c9c0">Some of these results were worked out after the games, using only data from before kick-off. From 19 December every pick is posted before kick-off and marked LIVE.</p>
+</section>
+
+<a href="#" style="height: 52px; border-radius: 26px; border: 1px solid #2a2a26; background: #1c1c19; color: #f4f4ee; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">See every pick and result</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { weeks: [
+      { label: '17 Oct – 6 Nov', won: 22, n: 25, pct: 88 },
+      { label: '21 – 22 Nov', won: 7, n: 9, pct: 78 },
+      { label: '28 – 29 Nov', won: 4, n: 5, pct: 80 },
+      { label: '30 Nov – 6 Dec', won: 11, n: 16, pct: 69 },
+      { label: '7 – 13 Dec', won: 4, n: 8, pct: 50 },
+    ] };
+  }
+}
+</script>
+</body>
+</html>

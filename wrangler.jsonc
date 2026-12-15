@@ -7,6 +7,8 @@
   "assets": { "directory": "public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
   // wrangler d1 create patternlock  → paste its id here
   "d1_databases": [{ "binding": "DB", "database_name": "patternlock", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "db/migrations" }],
+  // Every deploy (Cloudflare's git build or by hand) applies new db/migrations to the live database first — as in Gorilla Squad
+  "build": { "command": "sh scripts/migrate-before-deploy.sh" },
   "observability": { "enabled": true },
   "vars": {
     "APP_URL": "",                      // the site's address once the domain is chosen
@@ -15,11 +17,12 @@
     "EMAIL_FROM": "Patternlock <hello@REPLACE_WITH_DOMAIN>",
     "PREMIUM_ENABLED": "0"              // "1" turns on the free/premium split (plan: after 8 weeks of live record)
   },
-  // secrets: RESEND_API_KEY (sign-in emails) and INGEST_TOKEN (the model pipeline signs its posts with it)
+  // secrets (never in this file — the repo is public): RESEND_API_KEY (sign-in emails), INGEST_PIN (the model pipeline sends it)
   "env": {
     "local": {
+      "build": { "command": "true" },
       "d1_databases": [{ "binding": "DB", "database_name": "patternlock", "database_id": "local", "migrations_dir": "db/migrations" }],
-      "vars": { "APP_URL": "http://localhost:8787", "ADMIN_EMAILS": "admin@patternlock.local", "EMAIL_MODE": "show", "EMAIL_FROM": "Patternlock <hello@localhost>", "PREMIUM_ENABLED": "0", "INGEST_TOKEN": "local-ingest-token" }
+      "vars": { "APP_URL": "http://localhost:8787", "ADMIN_EMAILS": "admin@patternlock.local", "EMAIL_MODE": "show", "EMAIL_FROM": "Patternlock <hello@localhost>", "PREMIUM_ENABLED": "0", "INGEST_PIN": "local-ingest-pin" }
     }
   }
 }

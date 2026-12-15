@@ -1,7 +1,7 @@
 """Run the football model on a round of fixtures and post the insights to the Patternlock API.
 
 Usage:
-  python3 pipeline/publish.py fixtures.json --api https://patternlock.example --token $INGEST_TOKEN [--publish] [--source backfill]
+  python3 pipeline/publish.py fixtures.json --api https://patternlock.example --pin $INGEST_PIN [--publish] [--source backfill]
 
 fixtures.json: [[div, "YYYY-MM-DD", home_code, away_code, "HH:MM" kick-off in UTC], ...]  (codes as in add_results_1128.A)
 The model folder (default model/football) must hold history_plus.pkl, built by build_recent.py.
@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('fixtures')
     ap.add_argument('--api', default=os.environ.get('PATTERNLOCK_API', 'http://localhost:8787'))
-    ap.add_argument('--token', default=os.environ.get('INGEST_TOKEN', ''))
+    ap.add_argument('--pin', default=os.environ.get('INGEST_PIN', ''))
     ap.add_argument('--model-dir', default=os.environ.get('PATTERNLOCK_MODEL_DIR', 'model/football'))
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--source', default='live', choices=['live', 'backfill'])
@@ -75,7 +75,7 @@ def main():
     if a.dry_run:
         print(json.dumps(body, indent=1)[:2000]); return
     req = urllib.request.Request(a.api.rstrip('/') + '/api/admin/ingest', data=json.dumps(body).encode(), method='POST',
-                                 headers={'content-type': 'application/json', 'authorization': 'Bearer ' + a.token})
+                                 headers={'content-type': 'application/json', 'x-ingest-pin': a.pin})
     print(urllib.request.urlopen(req).read().decode())
 
 

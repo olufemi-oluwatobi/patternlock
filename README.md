@@ -24,7 +24,7 @@ npm run dev           # http://localhost:8787 — test mode shows the sign-in co
 ```
 Load a round (needs `history_plus.pkl` in the model folder, built by `build_recent.py`):
 ```
-INGEST_TOKEN=local-ingest-token python3 pipeline/publish.py pipeline/fixtures_2026-12-18.json --model-dir model/football
+INGEST_PIN=local-ingest-pin python3 pipeline/publish.py pipeline/fixtures_2026-12-18.json --model-dir model/football
 ```
 Picks arrive as drafts; publish them in Admin › Publish picks (or pass `--publish`). Published picks are locked.
 Make the Golden Slip in Admin › Golden Slip. Settle with `pipeline/settle.py results.json` or Admin › Results queue.
@@ -32,7 +32,7 @@ Make the Golden Slip in Admin › Golden Slip. Settle with `pipeline/settle.py r
 Going live:
 1. `npx wrangler d1 create patternlock` → put the id in `wrangler.jsonc`
 2. In Resend, add and verify the sending domain; set `EMAIL_FROM`, `ADMIN_EMAILS` and `APP_URL` in `wrangler.jsonc`
-3. `npx wrangler secret put RESEND_API_KEY` and `npx wrangler secret put INGEST_TOKEN`
-4. `npm run deploy`
+3. `npx wrangler secret put RESEND_API_KEY` and `npx wrangler secret put INGEST_PIN` (or add both under the Worker's Settings › Variables and Secrets)
+4. `npm run deploy` — runs `scripts/migrate-before-deploy.sh` first, so the live database gets new tables before the code. Connected to GitHub (Workers › Settings › Builds), every push to `main` migrates and deploys; other branches build as previews and never touch the live database.
 
 Premium stays off (`PREMIUM_ENABLED` "0") until the live record has run 8 weeks; plans table rows start inactive.

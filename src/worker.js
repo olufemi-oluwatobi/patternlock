@@ -1,6 +1,6 @@
 // Patternlock: one Cloudflare Worker serves the site (public/), the API and the admin console, on the Thebes pattern.
 // Sign-in: a 6-digit code sent to the person's email through Resend; users and sessions live in D1. Admins: emails in ADMIN_EMAILS.
-// The model pipeline (pipeline/*.py) posts insights and results with the INGEST_TOKEN secret.
+// The model pipeline (pipeline/*.py) posts insights and results with the INGEST_PIN secret (header x-ingest-pin).
 import { Hono } from 'hono';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 
@@ -185,12 +185,18 @@ app.get('/api/record', async (c) => {
 });
 
 // ---------- admin and pipeline ----------
-// The pipeline signs with INGEST_TOKEN; a signed-in admin can do the same from the console.
+// The pipeline sends the INGEST_PIN secret in the x-ingest-pin header; a signed-in admin can do the same from the console.
+// Compared in constant time; a wrong PIN gets the same answer as no PIN.
+async function pinOk(env, given) {
+  if (!env.INGEST_PIN || !given) return false;
+  const [a, b] = await Promise.all([sha(String(given)), sha(env.INGEST_PIN)]);
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
 const needAdmin = async (c, next) => {
-  const auth = c.req.header('authorization') || '';
-  const tokenOk = c.env.INGEST_TOKEN && auth === 'Bearer ' + c.env.INGEST_TOKEN;
-  if (!tokenOk && !isAdmin(c)) return fail(c, 403, 'admins only');
-  c.set('actor', tokenOk ? 'pipeline' : user(c).email);
+  const ok = await pinOk(c.env, c.req.header('x-ingest-pin'));
+  if (!ok && !isAdmin(c)) return fail(c, 403, 'admins only');
+  c.set('actor', ok ? 'pipeline' : user(c).email);
   await next();
 };
 app.use('/api/admin/*', needAdmin);

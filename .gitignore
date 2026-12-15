@@ -4,3 +4,5 @@ __pycache__/
 node_modules/
 .wrangler/
 .dev.vars
+_run.json
+picks__run.csv

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patternlock</title>
+<meta name="description" content="Every pick rated. Every result posted.">
+<link rel="icon" href="/brand/avatar_lemon.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0e0e0c;--card:#1c1c19;--line:#2a2a26;--paper:#f4f4ee;--soft:#c9c9c0;--mute:#8a8a82;--lemon:#fff23d;--g:#a6d13d;--r:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 'Space Grotesk',Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lemon);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:16px 18px 120px;display:flex;flex-direction:column;gap:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:700;letter-spacing:-.4px}
+.ib{width:44px;height:44px;border-radius:22px;border:.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.btn{height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--lemon);color:var(--ink);font-weight:700}
+.btn.q{background:var(--card);color:var(--paper);border:.5px solid var(--line)}
+.tabs{display:flex;gap:18px;border-bottom:.5px solid var(--line);white-space:nowrap;overflow-x:auto;font-size:15px;color:var(--mute);margin:0 -18px;padding:0 18px;scrollbar-width:none}
+.tabs a{flex:none;padding:6px 0 10px}.tabs a.on{color:var(--paper);font-weight:600;border-bottom:3px solid var(--lemon);padding-bottom:7px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;height:36px;padding:0 13px;border-radius:18px;border:0;background:var(--card);color:var(--soft);font-size:14px}
+.chips button.on{outline:1.5px solid var(--lemon);color:var(--paper);font-weight:600}
+.box{padding:14px 16px;border-radius:16px;background:var(--ink);border:.5px solid var(--line)}
+.box small,.muted{color:var(--mute);font-size:13px}
+.card{background:var(--ink);border:.5px solid var(--line);border-radius:18px;padding:14px 14px 14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card small{display:block;font-size:12px;color:var(--mute)}.card b{display:block;font-size:17px;font-weight:600;margin:3px 0 1px}.card .m{font-size:13px;color:var(--soft)}
+.dot{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--ink)}
+.dot.green{background:var(--g)}.dot.yellow{background:var(--lemon)}.dot.red{background:var(--r)}.dot.lock{background:var(--card);color:var(--mute);border:.5px solid var(--line)}
+.stamp{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;vertical-align:2px}
+.stamp.won{background:var(--g);color:var(--ink)}.stamp.lost{background:var(--r);color:var(--ink)}.stamp.live{border:1px solid var(--lemon);color:var(--lemon)}
+h1{margin:0;font-size:30px;line-height:1.1}h2{margin:6px 0 0;font-size:18px}
+.hero{border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;border:.5px solid var(--line)}
+.hero.green{background:#1c2410;border-color:#46591c}.hero.yellow{background:#2e2c0e;border-color:#5c5716}.hero.red{background:#3a1616;border-color:#6b2626}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 15px;border-radius:16px;border:.5px solid var(--line)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.f{display:flex;gap:4px}.f i{font-style:normal;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line)}.f .W{background:var(--g);color:var(--ink)}.f .L{background:var(--r);color:var(--ink)}
+.trk{height:8px;border-radius:4px;background:var(--line)}.trk i{display:block;height:8px;border-radius:4px;background:var(--lemon)}
+.nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:40px;background:var(--card);border:.5px solid var(--line);z-index:5}
+.nav a{width:62px;height:54px;border-radius:27px;display:grid;place-items:center;color:var(--soft)}.nav a.on{background:var(--lemon);color:var(--ink)}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}.sheet.open{display:flex}
+.sheet form{width:100%;max-width:560px;background:var(--card);border-radius:24px 24px 0 0;padding:22px;display:flex;flex-direction:column;gap:12px}
+input{height:48px;border-radius:12px;border:.5px solid var(--line);background:var(--ink);padding:0 14px;font-size:16px}
+.note{font-size:12px;color:var(--mute);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+<a class="logo" href="#/" aria-label="Patternlock home"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="25" cy="5" r="2.2" fill="#2a2a26"/><circle cx="25" cy="15" r="2.2" fill="#2a2a26"/><circle cx="15" cy="25" r="2.2" fill="#2a2a26"/><circle cx="25" cy="25" r="2.2" fill="#2a2a26"/><path d="M5 25V5h10v10H5" fill="none" stroke="#fff23d" stroke-width="3.4" stroke-linejoin="round"/><circle cx="5" cy="25" r="3.6" fill="#0e0e0c" stroke="#fff23d" stroke-width="3"/></svg><span>pattern<span style="color:var(--lemon)">lock</span></span></a>
+<span id="who"><button class="btn" id="signin">Log in</button></span>
+</header>
+<main id="view" aria-live="polite"><p class="muted">Loading…</p></main>
+<p class="note">18+ only. Our chances are estimates, not promises: a 70% pick still loses about 3 times in 10. Play responsibly.</p>
+</div>
+<nav class="nav" aria-label="Main">
+<a href="#/" data-r="explore" aria-label="Explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></a>
+<a href="#/slip" data-r="slip" aria-label="Golden Slip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></a>
+<a href="#/record" data-r="record" aria-label="Track record"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+</nav>
+<div class="sheet" id="sheet"><form id="devform"><b>Log in (local test)</b><label for="em" class="muted">Email</label><input id="em" type="email" required autocomplete="email"><button class="btn">Continue</button><button type="button" class="btn q" id="close">Cancel</button></form></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const api = async (p, o = {}) => { const r = await fetch('/api' + p, { credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...o }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; };
+const pct = (x) => Math.round(x * 100);
+const when = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const dayName = (t) => new Date(t).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+let league = '', colour = '';
+
+function card(i) {
+  const badge = i.locked ? '<span class="dot lock" aria-label="Premium insight">PRO</span>' : `<span class="dot ${esc(i.colour)}" aria-label="Our chance ${pct(i.chance)}%">${pct(i.chance)}%</span>`;
+  const st = i.result ? `<span class="stamp ${esc(i.result)}">${i.result === 'won' ? 'WON' : 'LOST'} ${i.home_score ?? ''}–${i.away_score ?? ''}</span>` : i.before_kickoff ? '<span class="stamp live">LIVE</span>' : '';
+  return `<a class="card" href="#/i/${esc(i.id)}"><div><small>${esc(i.competition)} · ${esc(when(i.starts_at))}</small><b>${esc(i.label)}${st}</b><span class="m">${esc(i.title)}</span></div>${badge}</a>`;
+}
+
+async function explore() {
+  const q = new URLSearchParams(); if (league) q.set('competition', league); if (colour) q.set('colour', colour);
+  const d = await api('/insights?' + q);
+  const all = d.insights, leagues = [...new Set(all.map((i) => i.competition))].sort();
+  const greens = all.filter((i) => i.colour === 'green').length;
+  const days = {}; for (const i of all) (days[dayName(i.starts_at)] ||= []).push(i);
+  $('#view').innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">
+  <nav class="tabs"><a class="on" href="#/">Football</a><a href="#/slip">Golden Slip</a><a href="#/record">Track record</a></nav>
+  <div class="chips">${['', ...leagues].map((l) => `<button data-l="${esc(l)}" class="${l === league ? 'on' : ''}">${esc(l || 'All leagues')}</button>`).join('')}</div>
+  <div class="chips">${[['', 'All colours'], ['green', 'Green 66%+'], ['yellow', 'Yellow'], ['red', 'Red']].map(([k, t]) => `<button data-c="${k}" class="${k === colour ? 'on' : ''}">${t}</button>`).join('')}</div>
+  <div class="box"><small>Next 7 days</small><div style="font-size:17px;font-weight:600">${all.length} games rated · <span style="color:var(--g)">${greens} green</span> at ${d.cutoffs.green}%+</div></div>
+  ${Object.entries(days).map(([dn, xs]) => `<h2>${esc(dn)}</h2>${xs.map(card).join('')}`).join('') || '<div class="box">No rated games yet. New picks are posted before each round.</div>'}
+  </div>`;
+  document.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { league = b.dataset.l; explore(); });
+  document.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { colour = b.dataset.c; explore(); });
+}
+
+async function detail(id) {
+  const { insight: i, outcomes, analysis: a } = await api('/insights/' + encodeURIComponent(id));
+  const head = i.locked ? `<div class="hero"><b>Premium insight</b><p class="muted" style="margin:0">Our number for this game is for premium members until kick-off.</p></div>`
+    : `<div class="hero ${esc(i.colour)}"><b style="font-size:14px;color:${i.colour === 'green' ? 'var(--g)' : i.colour === 'yellow' ? 'var(--lemon)' : 'var(--r)'}">${esc(i.colour.toUpperCase())} · ${esc(i.label.toUpperCase())}</b><div><span style="font-size:52px;font-weight:700;line-height:1">${pct(i.chance)}%</span> <span class="muted">our chance</span></div>${i.result ? `<div><span class="stamp ${esc(i.result)}" style="margin:0">${i.result === 'won' ? 'WON' : 'LOST'}</span> <span class="muted">Final score ${esc(i.home_score)}–${esc(i.away_score)}</span></div>` : ''}<span class="muted">${i.before_kickoff ? 'Posted before kick-off' : 'Worked out after the game (backtest)'} · model ${esc(i.model_version)}</span></div>`;
+  const rows = outcomes.map((o) => `<div class="row"><div>${esc(o.label)}${o.won === 1 ? ' <span class="stamp won">RESULT</span>' : ''}<div class="muted">${o.price != null ? 'Market ' + pct(o.price) + '¢' : 'Market price coming soon'}</div></div>${o.locked ? '<span class="dot lock" style="width:48px;height:48px;font-size:13px">PRO</span>' : `<span class="dot ${esc(o.colour)}" style="width:48px;height:48px;font-size:15px">${pct(o.chance)}%</span>`}</div>`).join('');
+  const form = (s) => `<span class="f">${[...String(s || '')].map((x) => `<i class="${x === 'W' ? 'W' : x === 'L' ? 'L' : ''}">${esc(x)}</i>`).join('')}</span>`;
+  const why = a ? `<h2>Why the model rates it</h2><div class="g2"><div class="box"><small>Team rating</small><div style="font-size:21px;font-weight:700">${esc(a.home_rating)} <span class="muted">v ${esc(a.away_rating)}</span></div><small>${esc(a.home)} v ${esc(a.away)}</small></div><div class="box"><small>Home advantage</small><div style="font-size:21px;font-weight:700">${esc(a.home)}</div><small>Plays at home</small></div></div>
+    <div class="box" style="display:flex;flex-direction:column;gap:10px"><small>Last 5 league games (oldest first)</small><div class="bar"><b>${esc(a.home)}</b>${form(a.home_form)}</div><div class="bar"><b>${esc(a.away)}</b>${form(a.away_form)}</div></div>` : '';
+  $('#view').innerHTML = `<div style="display:flex;flex-direction:column;gap:14px"><a class="ib" href="#/" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 5-7 7 7 7"/></svg></a>
+  <div><span class="muted">${esc(i.competition)} · ${esc(when(i.starts_at))}</span><h1>${esc(i.title)}</h1></div>${head}<h2>Every outcome</h2>${rows}${why}
+  <div class="box"><small>How green picks have done</small><div style="font-weight:600">Green picks won 73% of the time in past-season tests</div><small>Top five leagues. A 70% pick still loses about 3 times in 10.</small></div></div>`;
+}
+
+async function slip() {
+  const { slips } = await api('/slips');
+  const one = (s) => s.locked ? `<div class="hero"><b>Today's Golden Slip</b><p class="muted" style="margin:0">Premium members get it before the first kick-off; everyone sees it after.</p></div>`
+    : `<div class="hero ${s.status === 'won' ? 'green' : s.status === 'lost' ? 'red' : ''}" style="gap:10px"><div class="bar"><b>Golden Slip · ${esc(new Date(s.day + 'T12:00:00Z').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }))}</b>${s.status !== 'open' ? `<span class="stamp ${esc(s.status)}">${s.status.toUpperCase()}</span>` : '<span class="stamp live">OPEN</span>'}</div>
+      ${s.legs.map((l) => `<div class="bar"><span>${esc(l.label)}<br><span class="muted">${esc(l.title)}</span></span><span class="dot ${l.result === 'won' ? 'green' : l.result === 'lost' ? 'red' : esc(l.colour)}" style="width:44px;height:44px;font-size:14px">${pct(l.chance)}%</span></div>`).join('')}
+      <div class="g2"><div class="box"><small>Combined chance</small><div style="font-size:22px;font-weight:700">${pct(s.combined)}%</div></div><div class="box"><small>Fair payout on $100</small><div style="font-size:22px;font-weight:700">$${Math.round(s.payout_per_100)}</div></div></div></div>`;
+  $('#view').innerHTML = `<div style="display:flex;flex-direction:column;gap:14px"><nav class="tabs"><a href="#/">Football</a><a class="on" href="#/slip">Golden Slip</a><a href="#/record">Track record</a></nav>
+  <p class="muted" style="margin:0">Our accumulator, built from the day's green insights. Every slip stays here, wins and losses.</p>${slips.map(one).join('') || '<div class="box">No Golden Slip yet.</div>'}</div>`;
+}
+
+async function record() {
+  const d = await api('/record');
+  const rate = (x) => (x.n ? Math.round(x.won / x.n * 100) + '%' : '—');
+  $('#view').innerHTML = `<div style="display:flex;flex-direction:column;gap:14px"><nav class="tabs"><a href="#/">Football</a><a href="#/slip">Golden Slip</a><a class="on" href="#/record">Track record</a></nav>
+  <p class="muted" style="margin:0">Every green pick (${d.cutoff}%+), computed from stored results. Nothing is typed in.</p>
+  <div class="g2"><div class="box"><small>LIVE · posted before kick-off</small><div style="font-size:34px;font-weight:700;color:var(--lemon)">${rate(d.live)}</div><small>${d.live.won} of ${d.live.n} won</small></div>
+  <div class="box"><small>Backtest · worked out after</small><div style="font-size:34px;font-weight:700">${rate(d.backfill)}</div><small>${d.backfill.won} of ${d.backfill.n} won</small></div></div>
+  <div class="box"><small>Golden Slips</small><div style="font-weight:600">${d.slips.won} of ${d.slips.n} won · $${d.slips.returned} back on $${d.slips.staked} staked</div></div>
+  <h2>Week by week</h2><div class="box" style="display:flex;flex-direction:column;gap:12px">${d.weeks.map((w) => `<div><div class="bar" style="font-size:14px"><span>Week of ${esc(new Date(w.week + 'T12:00:00Z').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))}${w.live ? ' <span class="stamp live">LIVE</span>' : ''}</span><span class="muted">${w.won} of ${w.n} · <b style="color:var(--paper)">${Math.round(w.won / w.n * 100)}%</b></span></div><div class="trk"><i style="width:${Math.round(w.won / w.n * 100)}%"></i></div></div>`).join('') || '<span class="muted">No settled picks yet.</span>'}</div></div>`;
+}
+
+async function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const r = h.startsWith('i/') ? 'detail' : h || 'explore';
+  document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('on', a.dataset.r === (r === 'detail' ? 'explore' : r)));
+  try { if (r === 'detail') await detail(h.slice(2)); else if (r === 'slip') await slip(); else if (r === 'record') await record(); else await explore(); window.scrollTo(0, 0); }
+  catch (e) { $('#view').innerHTML = `<div class="box">Couldn't load this. ${esc(e.message)}</div>`; }
+}
+
+// ---------- sign-in: Clerk in production (as in Thebes), email form when testing locally ----------
+let cfg = null;
+async function loadClerk() {
+  if (!cfg?.clerk) return null;
+  if (!window.Clerk) await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = `https://${cfg.clerk.frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`; s.async = true; s.crossOrigin = 'anonymous'; s.dataset.clerkPublishableKey = cfg.clerk.publishableKey; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
+  await window.Clerk.load(); return window.Clerk;
+}
+async function finishClerk(c) { const token = await c.session.getToken(); await api('/auth/clerk', { method: 'POST', body: JSON.stringify({ token }) }); try { localStorage.removeItem('pl_clerk'); } catch {} await c.signOut().catch(() => {}); me(); }
+async function signIn() {
+  if (cfg?.devSignIn) { $('#sheet').classList.add('open'); $('#em').focus(); return; }
+  const c = await loadClerk().catch(() => null);
+  if (!c) { alertBox('Sign-in is not set up yet.'); return; }
+  try { localStorage.setItem('pl_clerk', '1'); } catch {}
+  if (c.session) return finishClerk(c);
+  await c.redirectToSignIn({ signInForceRedirectUrl: location.href, signUpForceRedirectUrl: location.href });
+}
+function alertBox(t) { $('#view').insertAdjacentHTML('afterbegin', `<div class="box" role="alert">${esc(t)}</div>`); }
+async function me() {
+  const { user } = await api('/me').catch(() => ({}));
+  $('#who').innerHTML = user ? `${user.role === 'admin' ? '<a class="btn q" href="/admin.html" style="display:inline-grid;place-items:center;margin-right:6px">Admin</a>' : ''}<button class="btn q" id="out">Log out</button>` : '<button class="btn" id="signin">Log in</button>';
+  if (user) $('#out').onclick = async () => { await api('/auth/signout', { method: 'POST' }); me(); route(); }; else $('#signin').onclick = signIn;
+}
+$('#close').onclick = () => $('#sheet').classList.remove('open');
+$('#devform').onsubmit = async (e) => { e.preventDefault(); await api('/auth/dev', { method: 'POST', body: JSON.stringify({ email: $('#em').value }) }); $('#sheet').classList.remove('open'); me(); route(); };
+window.addEventListener('hashchange', route);
+(async () => {
+  cfg = await api('/auth/config').catch(() => ({}));
+  let pending = false; try { pending = localStorage.getItem('pl_clerk') === '1'; } catch {}
+  if (pending) { const c = await loadClerk().catch(() => null); if (c?.session) await finishClerk(c).catch(() => {}); }
+  me(); route();
+})();
+}
+</script>
+</body>
+</html>

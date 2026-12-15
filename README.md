@@ -11,3 +11,28 @@ Every pick rated. Every result posted.
 - `ledger/legs.csv` every pick and result. Rows marked "backfill" were worked out after the games.
 
 Large data (match archive, history.pkl) is not committed; `build_recent.py` rebuilds it.
+
+## Running the site (phase 1–2)
+
+Same stack as Thebes: one Cloudflare Worker (Hono) serves `public/` (site and `/admin.html`) and `/api/*`; data in D1 (`db/migrations/`); sign-in through Clerk; admins are the emails in `ADMIN_EMAILS`.
+
+Local:
+```
+npm install
+npm run db:local      # creates the local database
+npm run dev           # http://localhost:8787 — "Log in" takes any email; admin@patternlock.local is admin
+```
+Load a round (needs `history_plus.pkl` in the model folder, built by `build_recent.py`):
+```
+INGEST_TOKEN=local-ingest-token python3 pipeline/publish.py pipeline/fixtures_2026-12-18.json --model-dir model/football
+```
+Picks arrive as drafts; publish them in Admin › Publish picks (or pass `--publish`). Published picks are locked.
+Make the Golden Slip in Admin › Golden Slip. Settle with `pipeline/settle.py results.json` or Admin › Results queue.
+
+Going live:
+1. `npx wrangler d1 create patternlock` → put the id in `wrangler.jsonc`
+2. Create a Clerk app "patternlock"; put its publishable key in `CLERK_PUBLISHABLE_KEY`; set `ADMIN_EMAILS` and `APP_URL`
+3. `npx wrangler secret put INGEST_TOKEN`
+4. `npm run deploy`
+
+Premium stays off (`PREMIUM_ENABLED` "0") until the live record has run 8 weeks; plans table rows start inactive.

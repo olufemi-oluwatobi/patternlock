@@ -1,0 +1,26 @@
+{
+  // Patternlock: one Worker serves the site (public/), the API (/api/*) and the admin console (/admin). Same setup as Thebes.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "patternlock",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  // wrangler d1 create patternlock  → paste its id here
+  "d1_databases": [{ "binding": "DB", "database_name": "patternlock", "database_id": "REPLACE_WITH_D1_ID", "migrations_dir": "db/migrations" }],
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_URL": "",                      // the site's address once the domain is chosen
+    "ADMIN_EMAILS": "",                 // comma-separated: these accounts become admins when they sign in
+    "CLERK_PUBLISHABLE_KEY": "",        // from a new Clerk app "patternlock" (public key, not a secret)
+    "CLERK_PUBLISHABLE_KEY_LIVE": "",
+    "PREMIUM_ENABLED": "0",             // "1" turns on the free/premium split (plan: after 8 weeks of live record)
+    "AUTH_MODE": "clerk"
+  },
+  // secret: INGEST_TOKEN (wrangler secret put INGEST_TOKEN) — the model pipeline signs its posts with it
+  "env": {
+    "local": {
+      "d1_databases": [{ "binding": "DB", "database_name": "patternlock", "database_id": "local", "migrations_dir": "db/migrations" }],
+      "vars": { "APP_URL": "http://localhost:8787", "ADMIN_EMAILS": "admin@patternlock.local", "CLERK_PUBLISHABLE_KEY": "", "CLERK_PUBLISHABLE_KEY_LIVE": "", "PREMIUM_ENABLED": "0", "AUTH_MODE": "dev", "INGEST_TOKEN": "local-ingest-token" }
+    }
+  }
+}

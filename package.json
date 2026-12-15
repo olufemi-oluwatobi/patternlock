@@ -1,0 +1,13 @@
+{
+  "name": "patternlock",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:local": "wrangler d1 migrations apply patternlock --local --env local",
+    "dev": "wrangler dev --env local",
+    "test": "node test/smoke.mjs",
+    "deploy": "wrangler d1 migrations apply patternlock --remote && wrangler deploy"
+  },
+  "dependencies": { "hono": "^4.6.0" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

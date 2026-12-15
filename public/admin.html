@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patternlock admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0e0e0c;--card:#1c1c19;--line:#2a2a26;--paper:#f4f4ee;--soft:#c9c9c0;--mute:#8a8a82;--lemon:#fff23d;--g:#a6d13d;--r:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.5 'Space Grotesk',Inter,system-ui,sans-serif}
+a{color:var(--lemon)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:28px}h2{margin:0 0 8px;font-size:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{height:40px;padding:0 14px;border-radius:20px;border:.5px solid var(--line);background:var(--card)}.tabs button.on{background:var(--lemon);color:var(--ink);font-weight:700}
+.box{border:.5px solid var(--line);border-radius:16px;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats div b{display:block;font-size:28px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:.5px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}
+.btn{height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--lemon);color:var(--ink);font-weight:700}
+.btn.q{background:var(--card);color:var(--paper);border:.5px solid var(--line)}
+input{height:40px;border-radius:10px;border:.5px solid var(--line);background:var(--ink);padding:0 10px;width:72px}
+input[type=date]{width:auto}
+.pill{display:inline-block;width:46px;text-align:center;border-radius:12px;font-weight:700;color:var(--ink)}.green{background:var(--g)}.yellow{background:var(--lemon)}.red{background:var(--r)}
+.muted{color:var(--mute)}.msg{min-height:22px;color:var(--lemon)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1>Patternlock admin</h1><a href="/">Back to the site</a></div>
+<div class="tabs" id="tabs"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="view"></div>
+</div>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const api = async (p, o = {}) => { const r = await fetch('/api' + p, { credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...o }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status); return j; };
+const post = (p, b) => api(p, { method: 'POST', body: JSON.stringify(b) });
+const when = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const pct = (x) => Math.round(x * 100);
+const say = (t) => { $('#msg').textContent = t; };
+const S = [['overview', 'Overview'], ['drafts', 'Publish picks'], ['slip', 'Golden Slip'], ['results', 'Results queue'], ['users', 'Users'], ['settings', 'Settings']];
+let tab = location.hash.slice(1) || 'overview';
+const pill = (i) => `<span class="pill ${esc(i.colour)}">${pct(i.chance)}%</span>`;
+
+const views = {
+  async overview() {
+    const d = await api('/admin/overview');
+    return `<div class="stats"><div class="box">Users<b>${d.users}</b></div><div class="box">Drafts to publish<b>${d.drafts}</b></div><div class="box">Published picks<b>${d.published}</b></div><div class="box">Waiting for a result<b>${d.unsettled}</b></div></div>
+    <div class="box"><h2>Model runs</h2><div class="scroll"><table><tr><th>When</th><th>Category</th><th>Model</th><th>Games</th><th>Green</th></tr>${d.runs.map((r) => `<tr><td>${esc(when(r.ran_at))}</td><td>${esc(r.category)}</td><td>${esc(r.model_version)}</td><td>${r.games}</td><td>${r.greens}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No runs yet</td></tr>'}</table></div></div>`;
+  },
+  async drafts() {
+    const { insights } = await api('/admin/drafts');
+    setTimeout(() => {
+      $('#all') && ($('#all').onchange = (e) => document.querySelectorAll('.pick').forEach((x) => x.checked = e.target.checked));
+      $('#greens') && ($('#greens').onclick = () => document.querySelectorAll('.pick').forEach((x) => x.checked = x.dataset.c === 'green'));
+      $('#pub') && ($('#pub').onclick = async () => { const ids = [...document.querySelectorAll('.pick:checked')].map((x) => x.value); if (!ids.length) return say('Tick at least one pick.'); const r = await post('/admin/publish', { ids }); say(r.published + ' published. They are now locked.'); show(); });
+    });
+    return `<div class="box"><h2>Drafts from the model</h2><p class="muted">Published picks are locked and can't be edited. Publish before kick-off so they count as LIVE.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn q" id="greens">Tick green only</button><button class="btn" id="pub">Publish ticked</button></div>
+    <div class="scroll"><table><tr><th><input type="checkbox" id="all" aria-label="Tick all" style="width:auto;height:auto"></th><th>Kick-off</th><th>League</th><th>Game</th><th>Pick</th><th>Chance</th></tr>
+    ${insights.map((i) => `<tr><td><input class="pick" type="checkbox" value="${esc(i.id)}" data-c="${esc(i.colour)}" style="width:auto;height:auto" aria-label="Publish ${esc(i.label)}"></td><td>${esc(when(i.starts_at))}</td><td>${esc(i.competition)}</td><td>${esc(i.title)}</td><td>${esc(i.label)}</td><td>${pill(i)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">No drafts. Run the pipeline to load the next round.</td></tr>'}</table></div></div>`;
+  },
+  async slip() {
+    setTimeout(() => { $('#mk').onclick = async () => { try { const r = await post('/admin/slips', { day: $('#day').value, max_legs: Number($('#legs').value) }); say(`Golden Slip made: ${r.legs} legs, combined ${pct(r.combined)}%.`); show(); } catch (e) { say(e.message); } }; });
+    const { slips } = await api('/slips');
+    return `<div class="box"><h2>Make the Golden Slip</h2><p class="muted">Takes the day's published green picks that haven't kicked off, highest chance first.</p>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label>Day <input type="date" id="day" value="${new Date().toISOString().slice(0, 10)}"></label><label>Legs <input type="number" id="legs" value="4" min="2" max="6"></label><button class="btn" id="mk">Make slip</button></div></div>
+    <div class="box"><h2>All slips</h2><div class="scroll"><table><tr><th>Day</th><th>Legs</th><th>Combined</th><th>Payout on $100</th><th>Status</th></tr>${slips.map((s) => `<tr><td>${esc(s.day)}</td><td>${s.legs.map((l) => esc(l.label)).join(', ')}</td><td>${pct(s.combined)}%</td><td>$${Math.round(s.payout_per_100)}</td><td>${esc(s.status)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">None yet</td></tr>'}</table></div></div>`;
+  },
+  async results() {
+    const { events } = await api('/admin/queue');
+    setTimeout(() => document.querySelectorAll('[data-save]').forEach((b) => b.onclick = async () => {
+      const id = b.dataset.save, h = document.getElementById('h' + id).value, a = document.getElementById('a' + id).value;
+      if (h === '' || a === '') return say('Enter both scores.');
+      const r = await post('/admin/results', { event_id: id, home_score: Number(h), away_score: Number(a), source: 'admin', note: 'entered in admin' }); say(r.settled ? 'Result saved.' : 'Not saved: ' + r.missing.join(', ')); show();
+    }));
+    return `<div class="box"><h2>Games waiting for a result</h2><p class="muted">The pipeline settles most games from the scores feed. Anything it missed shows here three hours after kick-off.</p>
+    <div class="scroll"><table><tr><th>Kick-off</th><th>Game</th><th>Score</th><th></th></tr>${events.map((e) => `<tr><td>${esc(when(e.starts_at))}</td><td>${esc(e.title)}</td><td><input id="h${esc(e.id)}" type="number" min="0" aria-label="Home goals"> – <input id="a${esc(e.id)}" type="number" min="0" aria-label="Away goals"></td><td><button class="btn" data-save="${esc(e.id)}">Save</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">All clear</td></tr>'}</table></div></div>`;
+  },
+  async users() {
+    const { users } = await api('/admin/users');
+    return `<div class="box"><h2>Users</h2><div class="scroll"><table><tr><th>Email</th><th>Role</th><th>Joined</th><th>Last seen</th></tr>${users.map((u) => `<tr><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(when(u.created_at))}</td><td>${u.last_seen_at ? esc(when(u.last_seen_at)) : ''}</td></tr>`).join('')}</table></div></div>`;
+  },
+  async settings() {
+    const { settings: s } = await api('/admin/overview');
+    setTimeout(() => { $('#save').onclick = async () => { await post('/admin/settings', { cutoff_green: $('#g').value, cutoff_red: $('#r').value, free_daily_greens: $('#f').value }); say('Saved. New cutoffs apply to picks made from now on; published picks keep their colour.'); }; });
+    return `<div class="box" style="display:flex;flex-direction:column;gap:10px"><h2>Settings</h2>
+    <label>Green from <input id="g" type="number" value="${s.green}">%</label><label>Red under <input id="r" type="number" value="${s.red}">%</label><label>Free green picks a day (when premium is on) <input id="f" type="number" value="${s.freeGreens}"></label><div><button class="btn" id="save">Save</button></div></div>`;
+  },
+};
+async function show() {
+  $('#tabs').innerHTML = S.map(([k, t]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('');
+  document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tab = b.dataset.t; location.hash = tab; say(''); show(); });
+  try { $('#view').innerHTML = await views[tab](); } catch (e) { $('#view').innerHTML = `<div class="box">${e.message === 'admins only' ? 'This page is for admins. <a href="/">Log in on the site</a> with an admin account.' : 'Error: ' + esc(e.message)}</div>`; }
+}
+show();
+}
+</script>
+</body>
+</html>

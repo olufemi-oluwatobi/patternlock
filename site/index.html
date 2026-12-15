@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Mobile app mock-ups for Patternlock, a football picks app styled like a prediction-market feed. Three phone screens on a near-black page with lemon-yellow accents: an Explore feed of match cards coloured green, yellow or red by the model's chance, a match page, and a track record page.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#0e0e0c;--card:#1c1c19;--line:#2a2a26;--paper:#f4f4ee;--soft:#c9c9c0;--mute:#8a8a82;--lemon:#fff23d;--g:#2fd69a;--r:#f87171}
+:root{color-scheme:dark;--ink:#0e0e0c;--card:#1c1c19;--line:#2a2a26;--paper:#f4f4ee;--soft:#c9c9c0;--mute:#8a8a82;--lemon:#fff23d;--g:#a6d13d;--r:#f87171}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 'Space Grotesk',Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
@@ -44,22 +44,16 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{height:36px;padding:0 13px;border-radius:18px;border:0;background:var(--card);color:var(--soft);font-size:14px}
 .chips .on{outline:1.5px solid var(--lemon);color:var(--paper);font-weight:600}
-.sum{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.sum{padding:14px 16px;border-radius:16px;background:var(--ink);border:.5px solid var(--line)}
 .sum small{color:var(--mute);font-size:13px;display:block}.sum strong{font-size:17px;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px;display:flex;flex-direction:column;gap:12px}
-.ch{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
-.ch i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--line);color:var(--lemon);font-size:12px;display:inline-grid;place-items:center;margin-right:9px}
-.ch time{font-size:13px;color:var(--mute);font-weight:400}
-.mid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;background:var(--ink);border-radius:16px;padding:14px 8px;text-align:center}
-.mid div{display:flex;flex-direction:column;gap:2px}.mid b{font-size:15px}.mid span{font-size:13px;color:var(--soft)}.mid em{font-style:normal;font-size:13px;color:var(--mute)}
-.mid .big{font-size:38px;font-weight:700;line-height:1.1}.mid .G{color:var(--g)}.mid .Y{color:var(--lemon)}.mid .R{color:var(--r)}.lbl{font-size:11px;letter-spacing:1px;color:var(--mute)!important}
-.bars{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}
-.bars div{display:flex;align-items:center;gap:8px}.bars span:first-child{width:52px}.bars span:last-child{width:34px;text-align:right;color:var(--paper)}
-.tr{flex:1;height:6px;border-radius:3px;background:var(--line)}.tr i{display:block;height:6px;border-radius:3px}
-.v{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:13px;color:var(--soft)}
-.v b{font-size:14px;white-space:nowrap}
+.card{background:var(--ink);border:.5px solid var(--line);border-radius:18px;padding:14px 14px 14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card small{display:block;font-size:12px;color:var(--mute)}
+.card b{display:block;font-size:17px;font-weight:600;margin:3px 0 1px}
+.card span{font-size:13px;color:var(--soft)}
+.dot{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:700;color:var(--ink)}
+.card .dot,.o .dot{color:var(--ink);font-size:17px}.dG{background:var(--g)}.dY{background:var(--lemon)}.dR{background:var(--r)}
 .G{color:var(--g)}.Y{color:var(--lemon)}.R{color:var(--r)}
-.vG{background:#0c2c22;border:1px solid #17604a}.vY{background:#2e2c0e;border:1px solid #5c5716}.vR{background:#3a1616;border:1px solid #6b2626}
+.vG{background:#1c2410;border:1px solid #46591c}
 .nav{display:flex;justify-content:center;gap:6px;padding:6px;border-radius:40px;background:var(--card);border:1px solid var(--line);align-self:center}
 .nav a{width:62px;height:54px;border-radius:27px;display:grid;place-items:center;color:var(--soft)}.nav .on{background:var(--lemon);color:var(--ink)}
 </style>
@@ -73,7 +67,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <nav class="tabs"><a href="#">Today</a><a href="#">Live</a><span style="color:var(--line)">|</span><a href="#" class="on">Football</a><a href="#">Champions League</a><a href="#">Tennis</a></nav>
 <div class="chips"><button class="on">All leagues</button><button>Premier League</button><button>La Liga</button><button>Bundesliga</button><button>Serie A</button></div>
 <div class="sum"><small>This weekend · 18–20 Dec</small><strong>37 games rated · <span class="G">9 green</span> at 66%+</strong></div>
-<div id="cards" style="display:flex;flex-direction:column;gap:14px"></div>
+<div id="cards" style="display:flex;flex-direction:column;gap:10px"></div>
 <nav class="nav" aria-label="Main"><a href="#" class="on" aria-label="Explore"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></a><a href="#" aria-label="My picks"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg></a><a href="#record" aria-label="Track record"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a><a href="#" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></nav>
 </div>
 </section>
@@ -81,10 +75,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <style>
 .h2{margin:0;font-size:18px;font-weight:600}
 .hero{border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.o{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.o{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 15px;border-radius:16px;background:var(--ink);border:.5px solid var(--line)}
 .o small{display:block;color:var(--mute);font-size:13px}.o b{font-size:22px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.t{padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.t{padding:14px;border-radius:16px;background:var(--ink);border:.5px solid var(--line);display:flex;flex-direction:column;gap:3px}
 .t .Y{color:var(--lemon)}.t small{color:var(--mute);font-size:12px}.t b{font-size:21px}.t span{font-size:12px;color:var(--soft)}
 .f{display:flex;gap:4px}.f i{font-style:normal;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line)}
 .f .w{background:var(--g);color:var(--ink)}.f .l{background:var(--r);color:var(--ink)}
@@ -96,9 +90,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 <div><small style="color:var(--mute);font-size:14px">Premier League · Sun 20 Dec · 16:30</small><h2 style="margin:4px 0 0;font-size:30px;line-height:1.1">Arsenal v Man United</h2></div>
 <div class="hero vG"><b class="G" style="font-size:14px">✓ GREEN · ARSENAL TO WIN</b><div><span style="font-size:52px;font-weight:700;line-height:1">70%</span> <span style="color:var(--soft)">our chance</span></div><p style="margin:0;color:var(--soft);font-size:15px">Above our 66% bar, so Arsenal is a green pick this weekend.</p></div>
 <h3 class="h2">Every outcome</h3>
-<div class="o"><div>Arsenal win<small>Market 71¢</small></div><b class="G">70%</b></div>
-<div class="o"><div>Draw<small>Market 17¢</small></div><b class="R">18%</b></div>
-<div class="o"><div>Man United win<small>Market 12¢</small></div><b class="R">12%</b></div>
+<div class="o"><div>Arsenal win<small>Market 71¢</small></div><span class="dot dG" style="width:48px;height:48px;font-size:15px">70%</span></div>
+<div class="o"><div>Draw<small>Market 17¢</small></div><span class="dot dR" style="width:48px;height:48px;font-size:15px">18%</span></div>
+<div class="o"><div>Man United win<small>Market 12¢</small></div><span class="dot dR" style="width:48px;height:48px;font-size:15px">12%</span></div>
 <h3 class="h2">Why the model likes Arsenal</h3>
 <div class="g2"><div class="t"><small>Team rating</small><b>2021 <span style="font-size:14px;color:var(--mute)">v 1848</span></b><span>+173 to Arsenal</span></div><div class="t"><small>Home advantage</small><b>Yes</b><span>Played at the Emirates</span></div></div>
 <div class="t" style="gap:10px"><small>Last 5 league games (oldest first)</small>
@@ -133,16 +127,10 @@ const C=[
 ['LL','La Liga','Sun 20 Dec · 20:00','Deportivo','Real Madrid',14,67,11,75,'Real Madrid to win'],
 ['PL','Premier League','Sat 19 Dec · 17:30','Liverpool','Tottenham',63,14,49,26,'Liverpool to win'],
 ['SA','Serie A','Sat 19 Dec · 17:00','Milan','Como',47,23,37,36,'Milan to win']];
-const V=p=>p>=66?['G','✓ 66%+','Above our 66% bar']:p>=50?['Y','– 50–65%','Close, but under 66%']:['R','✕ UNDER 50%','No side reaches 50%'];
+const K=p=>p>=66?'G':p>=50?'Y':'R';
 document.getElementById('cards').innerHTML=C.map(([a,l,w,h,aw,hp,ap,hm,am,s])=>{
-const our=Math.max(hp,ap),mk=hp>=ap?hm:am,[k,t,n]=V(our);
-return `<a href="#match" class="card"><div class="ch"><span><i>${a}</i>${l}</span><time>${w}</time></div>
-<div class="mid"><div><b>${h}</b><span>Us ${hp}%</span><em>Mkt ${hm}¢</em></div>
-<div><span class="lbl">OUR CHANCE</span><span class="big ${k}">${our}%</span><span>${s}</span></div>
-<div><b>${aw}</b><span>Us ${ap}%</span><em>Mkt ${am}¢</em></div></div>
-<div class="bars"><div><span>Us</span><span class="tr"><i style="width:${our}%;background:var(--lemon)"></i></span><span>${our}%</span></div>
-<div><span>Market</span><span class="tr"><i style="width:${mk}%;background:var(--mute)"></i></span><span>${mk}¢</span></div></div>
-<div class="v v${k}"><b class="${k}">${t}</b><span>${n}</span></div></a>`}).join('');
+const our=Math.max(hp,ap),k=K(our);
+return `<a href="#match" class="card"><div><small>${l} · ${w}</small><b>${s}</b><span>${h} v ${aw}</span></div><span class="dot d${k}" aria-label="Our chance ${our}%">${our}%</span></a>`}).join('');
 const W=[['17 Oct – 6 Nov',22,25],['21 – 22 Nov',7,9],['28 – 29 Nov',4,5],['30 Nov – 6 Dec',11,16],['7 – 13 Dec',4,8]];
 document.getElementById('weeks').innerHTML=W.map(([l,w,n])=>{const p=Math.round(w/n*100);return `<div style="display:flex;flex-direction:column;gap:6px"><div class="bar" style="font-size:14px"><span>${l}</span><span style="color:var(--soft)">${w} of ${n} · <b style="color:var(--paper)">${p}%</b></span></div><span class="tr" style="flex:none;height:8px"><i style="height:8px;width:${p}%;background:var(--lemon)"></i></span></div>`}).join('');
 }

@@ -16,7 +16,7 @@ a{color:#fff23d}a:hover{color:#fffa9e}
 button{font-family:inherit}
 </style>
 </helmet>
-<div style="width: 390px; min-height: 2440px; box-sizing: border-box; background: #0e0e0c; color: #f4f4ee; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; display: flex; flex-direction: column; position: relative">
+<div style="width: 390px; min-height: 2760px; box-sizing: border-box; background: #0e0e0c; color: #f4f4ee; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; display: flex; flex-direction: column; position: relative">
 
 <header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 12px">
 <div style="display: flex; align-items: center; gap: 10px">
@@ -50,9 +50,9 @@ button{font-family:inherit}
 <section style="margin: 12px 20px 4px; padding: 14px 16px; border-radius: 16px; background: #1c1c19; border: 1px solid #2a2a26; display: flex; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; color: #8a8a82">This weekend · 18–20 Dec</span>
-<span style="font-size: 17px; font-weight: 600">37 games rated · <span style="color: #fff23d">9 picks</span> at 65%+</span>
+<span style="font-size: 17px; font-weight: 600">37 games rated · <span style="color: #4ade80">9 green</span> at 66%+</span>
 </div>
-<button style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #2a2a26; background: #0e0e0c; color: #f4f4ee; font-size: 13px">65%+ only</button>
+<button style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #2a2a26; background: #0e0e0c; color: #f4f4ee; font-size: 13px">Green only</button>
 </section>
 
 <div style="display: flex; flex-direction: column; gap: 14px; padding: 12px 20px 120px">
@@ -75,9 +75,9 @@ button{font-family:inherit}
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
 <span style="font-size: 11px; letter-spacing: 1.5px; color: #8a8a82">OUR CHANCE</span>
-<sc-if value="{{c.isPick}}" hint-placeholder-val="{{true}}"><span style="font-size: 40px; font-weight: 700; color: #4ade80; line-height: 1.1">{{c.our}}%</span></sc-if>
-<sc-if value="{{c.isFade}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #f87171; line-height: 1.1">{{c.our}}%</span></sc-if>
-<sc-if value="{{c.isPass}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #c9c9c0; line-height: 1.1">{{c.our}}%</span></sc-if>
+<sc-if value="{{c.isGreen}}" hint-placeholder-val="{{true}}"><span style="font-size: 40px; font-weight: 700; color: #4ade80; line-height: 1.1">{{c.our}}%</span></sc-if>
+<sc-if value="{{c.isRed}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #f87171; line-height: 1.1">{{c.our}}%</span></sc-if>
+<sc-if value="{{c.isYellow}}" hint-placeholder-val="{{false}}"><span style="font-size: 40px; font-weight: 700; color: #fff23d; line-height: 1.1">{{c.our}}%</span></sc-if>
 <span style="font-size: 12px; color: #c9c9c0">{{c.side}}</span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
@@ -92,21 +92,21 @@ button{font-family:inherit}
 <div style="display: flex; align-items: center; gap: 8px"><span style="width: 58px">Market</span><div style="flex: 1; height: 6px; border-radius: 3px; background: #2a2a26"><div style="height: 6px; border-radius: 3px; background: #8a8a82; width: {{c.mkt}}%"></div></div><span style="width: 34px; text-align: right; color: #f4f4ee">{{c.mkt}}¢</span></div>
 </div>
 
-<sc-if value="{{c.isPick}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{c.isGreen}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #12301f; border: 1px solid #1f5c38">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #4ade80"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>PICK</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #4ade80"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>66%+</span>
 <span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
 </div>
 </sc-if>
-<sc-if value="{{c.isFade}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{c.isRed}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #3a1616; border: 1px solid #6b2626">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #f87171"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 5v10M12 19v.5"></path></svg>OVERPRICED</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #f87171"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>UNDER 50%</span>
 <span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
 </div>
 </sc-if>
-<sc-if value="{{c.isPass}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #23231f; border: 1px solid #2a2a26">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #c9c9c0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 12h12"></path></svg>PASS</span>
+<sc-if value="{{c.isYellow}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #2e2c0e; border: 1px solid #5c5716">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #fff23d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 12h12"></path></svg>50–65%</span>
 <span style="font-size: 13px; color: #c9c9c0; text-align: right">{{c.note}}</span>
 </div>
 </sc-if>
@@ -123,18 +123,19 @@ button{font-family:inherit}
 </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2440}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2760}}'>
 class Component extends DCLogic {
   renderVals() {
-    const v = (k) => ({ isPick: k === 'pick', isFade: k === 'fade', isPass: k === 'pass' });
+    const v = (p) => ({ isGreen: p >= 66, isYellow: p >= 50 && p < 66, isRed: p < 50 });
     const cards = [
-      { abbr: 'BL', league: 'Bundesliga', when: 'Fri 18 Dec · 19:30', home: 'Bayern', away: 'Werder Bremen', hp: 83, ap: 6, hm: 71, am: 14, our: 83, mkt: 71, side: 'Bayern to win', note: 'We rate it 12 points higher than the price', ...v('pick') },
-      { abbr: 'LL', league: 'La Liga', when: 'Sat 19 Dec · 20:00', home: 'Barcelona', away: 'Real Sociedad', hp: 85, ap: 5, hm: 87, am: 5, our: 85, mkt: 87, side: 'Barcelona to win', note: 'Safe pick, but priced about right', ...v('pick') },
-      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 15:00', home: 'Man City', away: 'Hull', hp: 83, ap: 5, hm: 80, am: 8, our: 83, mkt: 80, side: 'Man City to win', note: 'Small edge of 3 points', ...v('pick') },
-      { abbr: 'PL', league: 'Premier League', when: 'Sun 20 Dec · 16:30', home: 'Arsenal', away: 'Man United', hp: 70, ap: 12, hm: 71, am: 12, our: 70, mkt: 71, side: 'Arsenal to win', note: 'Over our bar, priced fairly', ...v('pick') },
-      { abbr: 'LL', league: 'La Liga', when: 'Sun 20 Dec · 20:00', home: 'Deportivo', away: 'Real Madrid', hp: 14, ap: 67, hm: 11, am: 75, our: 67, mkt: 75, side: 'Real Madrid to win', note: 'Market pays 75¢ for a 67% chance', ...v('fade') },
-      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 17:30', home: 'Liverpool', away: 'Tottenham', hp: 63, ap: 14, hm: 49, am: 26, our: 63, mkt: 49, side: 'Liverpool to win', note: 'Under our 65% bar', ...v('pass') },
-    ];
+      { abbr: 'BL', league: 'Bundesliga', when: 'Fri 18 Dec · 19:30', home: 'Bayern', away: 'Werder Bremen', hp: 83, ap: 6, hm: 71, am: 14, our: 83, mkt: 71, side: 'Bayern to win', note: 'Green: above our 66% bar' },
+      { abbr: 'LL', league: 'La Liga', when: 'Sat 19 Dec · 20:00', home: 'Barcelona', away: 'Real Sociedad', hp: 85, ap: 5, hm: 87, am: 5, our: 85, mkt: 87, side: 'Barcelona to win', note: 'Green: above our 66% bar' },
+      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 15:00', home: 'Man City', away: 'Hull', hp: 83, ap: 5, hm: 80, am: 8, our: 83, mkt: 80, side: 'Man City to win', note: 'Green: above our 66% bar' },
+      { abbr: 'PL', league: 'Premier League', when: 'Sun 20 Dec · 16:30', home: 'Arsenal', away: 'Man United', hp: 70, ap: 12, hm: 71, am: 12, our: 70, mkt: 71, side: 'Arsenal to win', note: 'Green: above our 66% bar' },
+      { abbr: 'LL', league: 'La Liga', when: 'Sun 20 Dec · 20:00', home: 'Deportivo', away: 'Real Madrid', hp: 14, ap: 67, hm: 11, am: 75, our: 67, mkt: 75, side: 'Real Madrid to win', note: 'Green: just above our 66% bar' },
+      { abbr: 'PL', league: 'Premier League', when: 'Sat 19 Dec · 17:30', home: 'Liverpool', away: 'Tottenham', hp: 63, ap: 14, hm: 49, am: 26, our: 63, mkt: 49, side: 'Liverpool to win', note: 'Yellow: close, but under 66%' },
+      { abbr: 'SA', league: 'Serie A', when: 'Sat 19 Dec · 17:00', home: 'Milan', away: 'Como', hp: 47, ap: 23, hm: 37, am: 36, our: 47, mkt: 37, side: 'Milan to win', note: 'Red: no side reaches 50%' },
+    ].map((c) => ({ ...c, ...v(c.our) }));
     return { cards };
   }
 }

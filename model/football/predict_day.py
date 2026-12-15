@@ -6,6 +6,8 @@ import pandas as pd, numpy as np, json, sys, warnings
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings('ignore')
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from add_results_1128 import A
 
 NM = json.load(open('name_map.json'))

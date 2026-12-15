@@ -3,8 +3,9 @@
 Usage:
   python3 pipeline/publish.py fixtures.json --api https://patternlock.example --pin $INGEST_PIN [--publish] [--source backfill]
 
-fixtures.json: [[div, "YYYY-MM-DD", home_code, away_code, "HH:MM" kick-off in UTC], ...]  (codes as in add_results_1128.A)
-The model folder (default model/football) must hold history_plus.pkl, built by build_recent.py.
+fixtures: a .txt file, one game per line:  E0 2026-12-19 15:00 MCI HUL   (league, date, kick-off in UTC, home code, away code)
+          or .json: [[div, "YYYY-MM-DD", home_code, away_code, "HH:MM"], ...]   (codes: python3 pipeline/teams.py)
+The model folder must hold history_plus.pkl: run python3 pipeline/build_model.py first.
 Without --publish the insights arrive as drafts for an admin to publish; published insights are locked.
 """
 import argparse, json, os, subprocess, sys, urllib.request
@@ -36,15 +37,20 @@ def main():
     ap.add_argument('fixtures')
     ap.add_argument('--api', default=os.environ.get('PATTERNLOCK_API', 'http://localhost:8787'))
     ap.add_argument('--pin', default=os.environ.get('INGEST_PIN', ''))
-    ap.add_argument('--model-dir', default=os.environ.get('PATTERNLOCK_MODEL_DIR', 'model/football'))
+    ap.add_argument('--model-dir', default=os.environ.get('PATTERNLOCK_MODEL_DIR', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'model', 'football')))
     ap.add_argument('--publish', action='store_true')
     ap.add_argument('--source', default='live', choices=['live', 'backfill'])
     ap.add_argument('--cutoff', help='YYYY-MM-DD: only use results before this date (for backfills)')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
-    fx = json.load(open(a.fixtures))
+    if a.fixtures.endswith('.json'):
+        fx = json.load(open(a.fixtures))
+    else:
+        fx = [[d, dt, h, aw, t] for ln in open(a.fixtures) if ln.split() and not ln.startswith('#') for d, dt, t, h, aw in [ln.split()]]
     md = os.path.abspath(a.model_dir)
+    if not os.path.exists(os.path.join(md, 'history_plus.pkl')):
+        sys.exit('no model data yet: run python3 pipeline/build_model.py first')
     tmp = os.path.join(md, '_run.json')
     json.dump([f[:4] for f in fx], open(tmp, 'w'))
     env = dict(os.environ, **({'CUTOFF': a.cutoff} if a.cutoff else {}))

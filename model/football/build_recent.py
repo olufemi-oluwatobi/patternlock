@@ -2,18 +2,24 @@
 Elo: updated from each team's last archive rating with an update rule fitted on the archive itself.
 Form3/Form5: league points in last 3/5 league games (checked against the archive's own columns).
 """
-import pandas as pd, numpy as np, json, glob
+import pandas as pd, numpy as np, json, glob, os, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__))
+ARCHIVE = os.environ.get('PATTERNLOCK_ARCHIVE', os.path.join(HERE, 'Matches.csv'))
+ARCHIVE_URL = 'https://raw.githubusercontent.com/xgabora/Club-Football-Match-Data-2000-2025/main/data/Matches.csv'
+if not os.path.exists(ARCHIVE):
+    print('downloading the match archive (about 40 MB) ...')
+    urllib.request.urlretrieve(ARCHIVE_URL, ARCHIVE)
 
-A = pd.read_csv('/home/claude/odds/Matches.csv', low_memory=False)
+A = pd.read_csv(ARCHIVE, low_memory=False)
 A = A.dropna(subset=['FTHome', 'FTAway'])
 A['MatchDate'] = pd.to_datetime(A['MatchDate'])
-NM = json.load(open('/home/claude/odds/recent/name_map.json'))
+NM = json.load(open(os.path.join(HERE, 'name_map.json')))
 DIVS = sorted(NM)
 
 # ---------- 1. recent results, mapped to archive names; check overlap agrees ----------
 rec = []
 for div in DIVS:
-    R = pd.read_csv(f'/home/claude/odds/recent/{div}.csv')
+    R = pd.read_csv(os.path.join(HERE, f'{div}.csv'))
     R['home'] = R.home.map(NM[div]); R['away'] = R.away.map(NM[div]); R['div'] = div
     rec.append(R)
 R = pd.concat(rec, ignore_index=True)
@@ -111,5 +117,6 @@ H.loc[m, 'Form3Home'] = H.loc[m, 'f3H']; H.loc[m, 'Form5Home'] = H.loc[m, 'f5H']
 H.loc[m, 'Form3Away'] = H.loc[m, 'f3A']; H.loc[m, 'Form5Away'] = H.loc[m, 'f5A']
 print("new matches missing a rating (team had no archive history in that league):",
       int(H.loc[m, ['HomeElo', 'AwayElo']].isna().any(axis=1).sum()))
-H.to_pickle('/home/claude/odds/recent/history.pkl')
-json.dump(dict(K=K, HFA=HFA, MEXP=MEXP), open('/home/claude/odds/recent/elo_rule.json', 'w'))
+H.to_pickle(os.path.join(HERE, 'history.pkl'))
+H.to_pickle(os.path.join(HERE, 'history_plus.pkl'))   # what predict_day.py reads
+json.dump(dict(K=K, HFA=HFA, MEXP=MEXP), open(os.path.join(HERE, 'elo_rule.json'), 'w'))

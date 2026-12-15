@@ -62,7 +62,12 @@ input{height:48px;border-radius:12px;border:.5px solid var(--line);background:va
 <a href="#/slip" data-r="slip" aria-label="Golden Slip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></a>
 <a href="#/record" data-r="record" aria-label="Track record"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
 </nav>
-<div class="sheet" id="sheet"><form id="devform"><b>Log in (local test)</b><label for="em" class="muted">Email</label><input id="em" type="email" required autocomplete="email"><button class="btn">Continue</button><button type="button" class="btn q" id="close">Cancel</button></form></div>
+<div class="sheet" id="sheet"><form id="signform" novalidate>
+<b style="font-size:20px">Log in or sign up</b>
+<div id="step1" style="display:flex;flex-direction:column;gap:10px"><label for="em" class="muted">Your email. We'll send you a 6-digit code.</label><input id="em" type="email" required autocomplete="email" inputmode="email"></div>
+<div id="step2" style="display:none;flex-direction:column;gap:10px"><label for="code" class="muted" id="sentto">Enter the code we sent you.</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" style="font-size:24px;letter-spacing:8px;text-align:center"><button type="button" class="btn q" id="again">Send a new code</button></div>
+<p id="err" role="alert" style="margin:0;color:var(--r);min-height:20px"></p>
+<button class="btn" id="go">Send code</button><button type="button" class="btn q" id="close">Cancel</button></form></div>
 
 <script>
 {
@@ -101,7 +106,7 @@ async function detail(id) {
   const { insight: i, outcomes, analysis: a } = await api('/insights/' + encodeURIComponent(id));
   const head = i.locked ? `<div class="hero"><b>Premium insight</b><p class="muted" style="margin:0">Our number for this game is for premium members until kick-off.</p></div>`
     : `<div class="hero ${esc(i.colour)}"><b style="font-size:14px;color:${i.colour === 'green' ? 'var(--g)' : i.colour === 'yellow' ? 'var(--lemon)' : 'var(--r)'}">${esc(i.colour.toUpperCase())} · ${esc(i.label.toUpperCase())}</b><div><span style="font-size:52px;font-weight:700;line-height:1">${pct(i.chance)}%</span> <span class="muted">our chance</span></div>${i.result ? `<div><span class="stamp ${esc(i.result)}" style="margin:0">${i.result === 'won' ? 'WON' : 'LOST'}</span> <span class="muted">Final score ${esc(i.home_score)}–${esc(i.away_score)}</span></div>` : ''}<span class="muted">${i.before_kickoff ? 'Posted before kick-off' : 'Worked out after the game (backtest)'} · model ${esc(i.model_version)}</span></div>`;
-  const rows = outcomes.map((o) => `<div class="row"><div>${esc(o.label)}${o.won === 1 ? ' <span class="stamp won">RESULT</span>' : ''}<div class="muted">${o.price != null ? 'Market ' + pct(o.price) + '¢' : 'Market price coming soon'}</div></div>${o.locked ? '<span class="dot lock" style="width:48px;height:48px;font-size:13px">PRO</span>' : `<span class="dot ${esc(o.colour)}" style="width:48px;height:48px;font-size:15px">${pct(o.chance)}%</span>`}</div>`).join('');
+  const rows = outcomes.map((o) => `<div class="row"><div>${esc(o.label)}${o.won === 1 ? ' <span class="stamp won">RESULT</span>' : ''}</div>${o.locked ? '<span class="dot lock" style="width:48px;height:48px;font-size:13px">PRO</span>' : `<span class="dot ${esc(o.colour)}" style="width:48px;height:48px;font-size:15px">${pct(o.chance)}%</span>`}</div>`).join('');
   const form = (s) => `<span class="f">${[...String(s || '')].map((x) => `<i class="${x === 'W' ? 'W' : x === 'L' ? 'L' : ''}">${esc(x)}</i>`).join('')}</span>`;
   const why = a ? `<h2>Why the model rates it</h2><div class="g2"><div class="box"><small>Team rating</small><div style="font-size:21px;font-weight:700">${esc(a.home_rating)} <span class="muted">v ${esc(a.away_rating)}</span></div><small>${esc(a.home)} v ${esc(a.away)}</small></div><div class="box"><small>Home advantage</small><div style="font-size:21px;font-weight:700">${esc(a.home)}</div><small>Plays at home</small></div></div>
     <div class="box" style="display:flex;flex-direction:column;gap:10px"><small>Last 5 league games (oldest first)</small><div class="bar"><b>${esc(a.home)}</b>${form(a.home_form)}</div><div class="bar"><b>${esc(a.away)}</b>${form(a.away_form)}</div></div>` : '';
@@ -139,22 +144,23 @@ async function route() {
   catch (e) { $('#view').innerHTML = `<div class="box">Couldn't load this. ${esc(e.message)}</div>`; }
 }
 
-// ---------- sign-in: Clerk in production (as in Thebes), email form when testing locally ----------
-let cfg = null;
-async function loadClerk() {
-  if (!cfg?.clerk) return null;
-  if (!window.Clerk) await new Promise((ok, bad) => { const s = document.createElement('script'); s.src = `https://${cfg.clerk.frontendApi}/npm/@clerk/clerk-js@6/dist/clerk.browser.js`; s.async = true; s.crossOrigin = 'anonymous'; s.dataset.clerkPublishableKey = cfg.clerk.publishableKey; s.onload = ok; s.onerror = bad; document.head.appendChild(s); });
-  await window.Clerk.load(); return window.Clerk;
+// ---------- sign-in: a 6-digit code sent to your email ----------
+let step = 1;
+function signIn() { step = 1; $('#step1').style.display = 'flex'; $('#step2').style.display = 'none'; $('#go').textContent = 'Send code'; $('#err').textContent = ''; $('#sheet').classList.add('open'); $('#em').focus(); }
+async function sendCode() {
+  const r = await api('/auth/start', { method: 'POST', body: JSON.stringify({ email: $('#em').value }) });
+  step = 2; $('#step1').style.display = 'none'; $('#step2').style.display = 'flex'; $('#go').textContent = 'Log in';
+  $('#sentto').textContent = r.code ? `Test mode: your code is ${r.code}` : `Enter the code we sent to ${$('#em').value}. Check spam if it doesn't arrive.`;
+  $('#code').value = ''; $('#code').focus();
 }
-async function finishClerk(c) { const token = await c.session.getToken(); await api('/auth/clerk', { method: 'POST', body: JSON.stringify({ token }) }); try { localStorage.removeItem('pl_clerk'); } catch {} await c.signOut().catch(() => {}); me(); }
-async function signIn() {
-  if (cfg?.devSignIn) { $('#sheet').classList.add('open'); $('#em').focus(); return; }
-  const c = await loadClerk().catch(() => null);
-  if (!c) { alertBox('Sign-in is not set up yet.'); return; }
-  try { localStorage.setItem('pl_clerk', '1'); } catch {}
-  if (c.session) return finishClerk(c);
-  await c.redirectToSignIn({ signInForceRedirectUrl: location.href, signUpForceRedirectUrl: location.href });
-}
+$('#signform').onsubmit = async (e) => {
+  e.preventDefault(); $('#err').textContent = '';
+  try {
+    if (step === 1) await sendCode();
+    else { await api('/auth/verify', { method: 'POST', body: JSON.stringify({ email: $('#em').value, code: $('#code').value }) }); $('#sheet').classList.remove('open'); me(); route(); }
+  } catch (x) { $('#err').textContent = x.message; }
+};
+$('#again').onclick = async () => { $('#err').textContent = ''; try { await sendCode(); } catch (x) { $('#err').textContent = x.message; } };
 function alertBox(t) { $('#view').insertAdjacentHTML('afterbegin', `<div class="box" role="alert">${esc(t)}</div>`); }
 async function me() {
   const { user } = await api('/me').catch(() => ({}));
@@ -162,14 +168,8 @@ async function me() {
   if (user) $('#out').onclick = async () => { await api('/auth/signout', { method: 'POST' }); me(); route(); }; else $('#signin').onclick = signIn;
 }
 $('#close').onclick = () => $('#sheet').classList.remove('open');
-$('#devform').onsubmit = async (e) => { e.preventDefault(); await api('/auth/dev', { method: 'POST', body: JSON.stringify({ email: $('#em').value }) }); $('#sheet').classList.remove('open'); me(); route(); };
 window.addEventListener('hashchange', route);
-(async () => {
-  cfg = await api('/auth/config').catch(() => ({}));
-  let pending = false; try { pending = localStorage.getItem('pl_clerk') === '1'; } catch {}
-  if (pending) { const c = await loadClerk().catch(() => null); if (c?.session) await finishClerk(c).catch(() => {}); }
-  me(); route();
-})();
+me(); route();
 }
 </script>
 </body>

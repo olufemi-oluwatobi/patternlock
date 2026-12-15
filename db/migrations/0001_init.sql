@@ -14,6 +14,17 @@ CREATE TABLE users (
   last_seen_at INTEGER
 ) STRICT;
 
+CREATE TABLE login_codes (                       -- 6-digit sign-in codes sent by email (Resend); only a hash is kept
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  code_hash TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,            -- wrong tries; the code dies after 5
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,                    -- 10 minutes
+  used_at INTEGER
+) STRICT;
+CREATE INDEX login_codes_email ON login_codes(email, created_at);
+
 CREATE TABLE sessions (
   id_hash TEXT PRIMARY KEY,                       -- sha-256 of the cookie value; the value itself is never stored
   user_id TEXT NOT NULL REFERENCES users(id),
@@ -48,7 +59,6 @@ CREATE TABLE outcomes (
   key TEXT NOT NULL,                              -- home | draw | away (or any answer key)
   label TEXT NOT NULL,                            -- Arsenal to win
   chance REAL,                                    -- latest model chance, 0..1 (locked copy lives on the insight)
-  polymarket_id TEXT,
   won INTEGER,                                    -- null until settled
   UNIQUE (event_id, key)
 ) STRICT;
@@ -74,14 +84,6 @@ CREATE INDEX insights_pub ON insights(published_at);
 CREATE TABLE insight_analysis (
   insight_id TEXT PRIMARY KEY REFERENCES insights(id),
   data TEXT NOT NULL                              -- JSON: ratings, form, home advantage, notes
-) STRICT;
-
-CREATE TABLE prices (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  outcome_id TEXT NOT NULL REFERENCES outcomes(id),
-  source TEXT NOT NULL,                           -- polymarket | feed
-  price REAL NOT NULL,                            -- 0..1
-  taken_at INTEGER NOT NULL
 ) STRICT;
 
 CREATE TABLE results (

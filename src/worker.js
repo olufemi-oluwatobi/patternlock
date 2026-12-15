@@ -1,9 +1,8 @@
 // Patternlock: one Cloudflare Worker serves the site (public/), the API and the admin console, on the Thebes pattern.
-// Sign-in: Clerk proves who someone is; users and sessions live in D1. Admins: emails in ADMIN_EMAILS.
+// Sign-in: a 6-digit code sent to the person's email through Resend; users and sessions live in D1. Admins: emails in ADMIN_EMAILS.
 // The model pipeline (pipeline/*.py) posts insights and results with the INGEST_TOKEN secret.
 import { Hono } from 'hono';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
-import { clerkConfig, verifyClerkToken } from './clerk-auth.js';
 
 const app = new Hono();
 const DAY = 86400000;
@@ -53,21 +52,42 @@ async function startSession(c, email, name) {
   setCookie(c, 'pl', sid, { path: '/', httpOnly: true, secure: new URL(c.req.url).protocol === 'https:', sameSite: 'Lax', maxAge: 30 * 86400 });
 }
 
-app.get('/api/auth/config', async (c) => c.json({ clerk: await clerkConfig(c.env, new URL(c.req.url).origin), devSignIn: c.env.AUTH_MODE === 'dev' }));
-app.post('/api/auth/clerk', async (c) => {
-  const { token } = await c.req.json().catch(() => ({}));
-  const origins = [...new Set([new URL(c.req.url).origin, c.env.APP_URL && new URL(c.env.APP_URL).origin].filter(Boolean))];
-  let who;
-  try { who = await verifyClerkToken(token, c.env, origins); } catch (e) { return fail(c, 401, e.message || 'sign-in failed'); }
-  await startSession(c, who.email, who.name);
-  return c.json({ ok: true });
-});
-// local only: sign in by email without Clerk (AUTH_MODE "dev" is never set in production)
-app.post('/api/auth/dev', async (c) => {
-  if (c.env.AUTH_MODE !== 'dev') return fail(c, 404, 'not found');
+// ---------- sign in with an emailed code ----------
+// POST /api/auth/start {email} sends a 6-digit code (EMAIL_MODE "show" returns it instead: local only).
+// POST /api/auth/verify {email, code} signs in. A code lasts 10 minutes and dies after 5 wrong tries; 5 codes an hour per email.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const codeHash = (email, code) => sha(email + '|' + code);
+app.post('/api/auth/start', async (c) => {
   const { email } = await c.req.json().catch(() => ({}));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''))) return fail(c, 400, 'email needed');
-  await startSession(c, String(email).toLowerCase(), null);
+  const e = String(email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(e)) return fail(c, 400, 'that does not look like an email address');
+  const recent = await c.env.DB.prepare('SELECT COUNT(*) n FROM login_codes WHERE email = ? AND created_at > ?').bind(e, now() - 3600000).first();
+  if (recent.n >= 5) return fail(c, 429, 'too many codes for this email; try again in an hour');
+  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 1000000, code = String(n).padStart(6, '0');
+  await c.env.DB.prepare('UPDATE login_codes SET used_at = ? WHERE email = ? AND used_at IS NULL').bind(now(), e).run();   // one live code at a time
+  await c.env.DB.prepare('INSERT INTO login_codes (id, email, code_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?)').bind(uid(), e, await codeHash(e, code), now(), now() + 10 * 60000).run();
+  if (c.env.EMAIL_MODE === 'show') return c.json({ sent: false, code });
+  if (!c.env.RESEND_API_KEY) return fail(c, 503, 'email sign-in is not set up yet (RESEND_API_KEY)');
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { authorization: `Bearer ${c.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: c.env.EMAIL_FROM, to: e, subject: `${code} is your Patternlock code`,
+      text: `Your Patternlock sign-in code is ${code}\n\nIt works once, for 10 minutes. If you didn't ask for it, ignore this email.`,
+      html: `<div style="font-family:Arial,sans-serif;background:#0e0e0c;color:#f4f4ee;padding:32px;border-radius:16px"><p style="margin:0 0 8px;font-size:18px"><b>pattern<span style="color:#fff23d">lock</span></b></p><p>Your sign-in code:</p><p style="font-size:34px;letter-spacing:8px;font-weight:700;color:#fff23d;margin:8px 0">${code}</p><p style="color:#8a8a82">It works once, for 10 minutes. If you didn't ask for it, ignore this email.</p></div>` }),
+  });
+  if (!r.ok) { const why = await r.json().catch(() => ({})); console.log('resend error', r.status, JSON.stringify(why)); return fail(c, 502, `the email could not be sent (${r.status})`); }
+  return c.json({ sent: true });
+});
+app.post('/api/auth/verify', async (c) => {
+  const { email, code } = await c.req.json().catch(() => ({}));
+  const e = String(email || '').trim().toLowerCase(), k = String(code || '').replace(/\D/g, '');
+  const row = await c.env.DB.prepare('SELECT * FROM login_codes WHERE email = ? AND used_at IS NULL ORDER BY created_at DESC LIMIT 1').bind(e).first();
+  if (!row || row.expires_at < now() || row.attempts >= 5) return fail(c, 400, 'that code has expired; ask for a new one');
+  if (row.code_hash !== (await codeHash(e, k))) {
+    await c.env.DB.prepare('UPDATE login_codes SET attempts = attempts + 1 WHERE id = ?').bind(row.id).run();
+    return fail(c, 400, row.attempts + 1 >= 5 ? 'too many wrong tries; ask for a new code' : 'that code is not right');
+  }
+  await c.env.DB.prepare('UPDATE login_codes SET used_at = ? WHERE id = ?').bind(now(), row.id).run();
+  await startSession(c, e, null);
   return c.json({ ok: true });
 });
 app.post('/api/auth/signout', async (c) => {
@@ -127,7 +147,7 @@ app.get('/api/insights/:id', async (c) => {
   if (!r) return fail(c, 404, 'not found');
   const s = await settings(c.env);
   const open = c.env.PREMIUM_ENABLED !== '1' || r.result || (await premium(c.env, user(c)));
-  const outcomes = (await c.env.DB.prepare('SELECT o.key, o.label, o.chance, o.won, (SELECT price FROM prices p WHERE p.outcome_id = o.id ORDER BY taken_at DESC LIMIT 1) price FROM outcomes o WHERE o.event_id = ? ORDER BY CASE o.key WHEN \'home\' THEN 0 WHEN \'draw\' THEN 1 ELSE 2 END').bind(r.event_id).all()).results
+  const outcomes = (await c.env.DB.prepare('SELECT o.key, o.label, o.chance, o.won FROM outcomes o WHERE o.event_id = ? ORDER BY CASE o.key WHEN \'home\' THEN 0 WHEN \'draw\' THEN 1 ELSE 2 END').bind(r.event_id).all()).results
     .map((o) => ({ ...o, colour: o.chance == null ? null : colourOf(o.chance, s) }));
   const a = await c.env.DB.prepare('SELECT data FROM insight_analysis WHERE insight_id = ?').bind(r.id).first();
   if (!open) return c.json({ insight: { ...r, chance: null, colour: null, locked: true }, outcomes: outcomes.map((o) => ({ key: o.key, label: o.label, locked: true })), analysis: null });
@@ -190,9 +210,8 @@ app.post('/api/admin/ingest', async (c) => {
     const existing = await env.DB.prepare('SELECT id, published_at FROM insights WHERE event_id = ?').bind(e.id).first();
     if (existing?.published_at) { kept++; continue; }
     for (const o of ev.outcomes) {
-      await env.DB.prepare('INSERT INTO outcomes (id, event_id, key, label, chance, polymarket_id) VALUES (?,?,?,?,?,?) ON CONFLICT(event_id, key) DO UPDATE SET label = excluded.label, chance = excluded.chance, polymarket_id = COALESCE(excluded.polymarket_id, outcomes.polymarket_id)')
-        .bind(uid(), e.id, o.key, o.label, Number(o.chance), o.polymarket_id || null).run();
-      if (o.price != null) { const oid = (await env.DB.prepare('SELECT id FROM outcomes WHERE event_id = ? AND key = ?').bind(e.id, o.key).first()).id; await env.DB.prepare('INSERT INTO prices (outcome_id, source, price, taken_at) VALUES (?,?,?,?)').bind(oid, o.price_source || 'feed', Number(o.price), t).run(); }
+      await env.DB.prepare('INSERT INTO outcomes (id, event_id, key, label, chance) VALUES (?,?,?,?,?) ON CONFLICT(event_id, key) DO UPDATE SET label = excluded.label, chance = excluded.chance')
+        .bind(uid(), e.id, o.key, o.label, Number(o.chance)).run();
     }
     const top = ev.outcomes.filter((o) => o.key !== 'draw').sort((a, b2) => b2.chance - a.chance)[0];
     const out = await env.DB.prepare('SELECT id FROM outcomes WHERE event_id = ? AND key = ?').bind(e.id, top.key).first();

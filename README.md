@@ -14,13 +14,13 @@ Large data (match archive, history.pkl) is not committed; `build_recent.py` rebu
 
 ## Running the site (phase 1–2)
 
-Same stack as Thebes: one Cloudflare Worker (Hono) serves `public/` (site and `/admin.html`) and `/api/*`; data in D1 (`db/migrations/`); sign-in through Clerk; admins are the emails in `ADMIN_EMAILS`.
+Same stack as Thebes: one Cloudflare Worker (Hono) serves `public/` (site and `/admin.html`) and `/api/*`; data in D1 (`db/migrations/`); sign-in by a 6-digit code emailed through Resend; admins are the emails in `ADMIN_EMAILS`.
 
 Local:
 ```
 npm install
 npm run db:local      # creates the local database
-npm run dev           # http://localhost:8787 — "Log in" takes any email; admin@patternlock.local is admin
+npm run dev           # http://localhost:8787 — test mode shows the sign-in code on screen; admin@patternlock.local is admin
 ```
 Load a round (needs `history_plus.pkl` in the model folder, built by `build_recent.py`):
 ```
@@ -31,8 +31,8 @@ Make the Golden Slip in Admin › Golden Slip. Settle with `pipeline/settle.py r
 
 Going live:
 1. `npx wrangler d1 create patternlock` → put the id in `wrangler.jsonc`
-2. Create a Clerk app "patternlock"; put its publishable key in `CLERK_PUBLISHABLE_KEY`; set `ADMIN_EMAILS` and `APP_URL`
-3. `npx wrangler secret put INGEST_TOKEN`
+2. In Resend, add and verify the sending domain; set `EMAIL_FROM`, `ADMIN_EMAILS` and `APP_URL` in `wrangler.jsonc`
+3. `npx wrangler secret put RESEND_API_KEY` and `npx wrangler secret put INGEST_TOKEN`
 4. `npm run deploy`
 
 Premium stays off (`PREMIUM_ENABLED` "0") until the live record has run 8 weeks; plans table rows start inactive.

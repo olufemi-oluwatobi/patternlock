@@ -11,16 +11,15 @@
   "vars": {
     "APP_URL": "",                      // the site's address once the domain is chosen
     "ADMIN_EMAILS": "",                 // comma-separated: these accounts become admins when they sign in
-    "CLERK_PUBLISHABLE_KEY": "",        // from a new Clerk app "patternlock" (public key, not a secret)
-    "CLERK_PUBLISHABLE_KEY_LIVE": "",
-    "PREMIUM_ENABLED": "0",             // "1" turns on the free/premium split (plan: after 8 weeks of live record)
-    "AUTH_MODE": "clerk"
+    "EMAIL_MODE": "resend",             // sign-in codes go out through Resend (secret RESEND_API_KEY); "show" returns them on screen (local only)
+    "EMAIL_FROM": "Patternlock <hello@REPLACE_WITH_DOMAIN>",
+    "PREMIUM_ENABLED": "0"              // "1" turns on the free/premium split (plan: after 8 weeks of live record)
   },
-  // secret: INGEST_TOKEN (wrangler secret put INGEST_TOKEN) — the model pipeline signs its posts with it
+  // secrets: RESEND_API_KEY (sign-in emails) and INGEST_TOKEN (the model pipeline signs its posts with it)
   "env": {
     "local": {
       "d1_databases": [{ "binding": "DB", "database_name": "patternlock", "database_id": "local", "migrations_dir": "db/migrations" }],
-      "vars": { "APP_URL": "http://localhost:8787", "ADMIN_EMAILS": "admin@patternlock.local", "CLERK_PUBLISHABLE_KEY": "", "CLERK_PUBLISHABLE_KEY_LIVE": "", "PREMIUM_ENABLED": "0", "AUTH_MODE": "dev", "INGEST_TOKEN": "local-ingest-token" }
+      "vars": { "APP_URL": "http://localhost:8787", "ADMIN_EMAILS": "admin@patternlock.local", "EMAIL_MODE": "show", "EMAIL_FROM": "Patternlock <hello@localhost>", "PREMIUM_ENABLED": "0", "INGEST_TOKEN": "local-ingest-token" }
     }
   }
 }
